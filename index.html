@@ -62,16 +62,19 @@ body[data-i="3"] .signin{display:block}
 </main>
 <script>
 const q=new URLSearchParams(location.search);
-let done=false;try{done=localStorage.getItem('sam_onboarded')==='1'}catch(e){}
+// true: intro shows every time the app is opened. false: only the very first time.
+const EVERY_LAUNCH=true,store=()=>EVERY_LAUNCH?sessionStorage:localStorage;
+const mark=()=>{try{store().setItem('sam_onboarded','1')}catch(e){}};
+let done=false;try{done=store().getItem('sam_onboarded')==='1'}catch(e){}
 if(done&&!q.has('replay'))location.replace('pages/customer/home.html');
 const S=[{y:'-14vh',s:1},{y:'-34vh',s:.5},{y:'-34vh',s:.42},{y:'-30vh',s:.62}],L=['BEGIN','CONTINUE','CONTINUE','ENTER SAMANTHA'];
 let i=0;const b=document.body,t=document.getElementById('track'),o=document.getElementById('orb'),n=document.getElementById('next');
 function go(k){i=Math.max(0,Math.min(3,k));b.dataset.i=i;t.style.transform=`translateX(${-25*i}%)`;
  o.style.setProperty('--y',S[i].y);o.style.setProperty('--s',S[i].s);n.textContent=L[i]}
-function finish(){try{localStorage.setItem('sam_onboarded','1')}catch(e){}location.href='pages/customer/home.html'}
+function finish(){mark();location.href='pages/customer/home.html'}
 n.onclick=()=>i<3?go(i+1):finish();
 document.getElementById('skip').onclick=finish;
-document.getElementById('signin').onclick=()=>{try{localStorage.setItem('sam_onboarded','1')}catch(e){}};
+document.getElementById('signin').onclick=mark;
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
 let x0=null;addEventListener('pointerdown',e=>x0=e.clientX);
 addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
