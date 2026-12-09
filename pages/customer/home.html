@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home · Samantha</title><meta name="theme-color" content="#14100F"><link rel="manifest" href="../../manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css">
+</head><body class="app">
+<main class="wrap">
+  <header class="top">
+    <div><p class="hello" id="hello"></p><h1 id="name">Welcome</h1></div>
+    <button class="breathe-btn" id="breatheBtn" aria-label="One minute of calm"><span></span></button>
+  </header>
+
+  <section id="next" aria-live="polite"></section>
+
+  <section class="offer">
+    <h2>Your first ritual, on us.</h2>
+    <p>Enjoy 15% off your first visit. Tap the code to copy it.</p>
+    <button class="code" id="code">WELCOME15</button>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Rituals</h2><a href="services.html">See all</a></div>
+    <div class="rail" id="services"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Our therapists</h2><a href="therapists.html">Meet all</a></div>
+    <div class="rail" id="therapists"></div>
+  </section>
+
+  <section class="visit">
+    <div class="sec-head"><h2>Visit us</h2><span class="status" id="status"></span></div>
+    <p>12 Rosewood Lane, Your City<br>Daily, 10:00 AM to 9:00 PM</p>
+    <div class="row"><a class="ghost" href="tel:+10000000000">Call</a><a class="ghost" href="https://maps.google.com/?q=Samantha+Spa" target="_blank" rel="noopener">Directions</a></div>
+  </section>
+  <a class="replay" href="../../index.html?replay=1">Replay introduction</a>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <a href="home.html" class="on">Home</a><a href="services.html">Rituals</a>
+  <a href="booking.html" class="book">Book</a><a href="my-bookings.html">Bookings</a><a href="profile.html">Profile</a>
+</nav>
+
+<dialog id="breathe"><div class="orb2"><div class="core2"></div></div><p id="bcue">Breathe in</p><p class="timer" id="btimer">60</p><button class="ghost" id="bclose">End early</button></dialog>
+<dialog id="confirm"><h2>Cancel this appointment?</h2><p>Your time will be released for other guests.</p><div class="row"><button class="ghost" id="keep">Keep it</button><button class="danger" id="cancelYes">Cancel booking</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../js/shared.js"></script><script src="../../js/customer.js"></script>
+</body></html>
