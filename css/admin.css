@@ -1,0 +1,4 @@
+body{background:#F6F3EE;color:#1d1816}
+.page{min-height:100%;display:grid;place-items:center;align-content:center;text-align:center;padding:2rem;gap:1rem}
+.page h1{font-family:var(--serif);font-weight:400;font-size:2rem}
+.page p{color:var(--gold-dim)}
