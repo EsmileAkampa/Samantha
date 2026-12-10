@@ -1,6 +1,19 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>my-bookings · Samantha</title><link rel="manifest" href="../../manifest.json"><meta name="theme-color" content="#14100F">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"></head>
-<body><main class="page"><h1>my-bookings</h1><p>Coming soon</p></main>
-<script src="../../js/shared.js"></script><script src="../../js/customer.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My bookings · Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/mybookings.css">
+</head><body class="app">
+<main class="mb">
+  <header><p class="eyebrow">YOUR DIARY</p><h1>My bookings</h1></header>
+  <div class="seg" id="seg"><button data-t="up" class="on">Upcoming</button><button data-t="past">Past</button></div>
+  <div id="stats"></div>
+  <div id="list"></div>
+  <div id="loy"></div>
+</main>
+<nav class="tabs" aria-label="Main"><a href="home.html">Home</a><a href="services.html">Treatments</a><a href="booking.html" class="book">Book</a><a href="my-bookings.html" class="on">Bookings</a><a href="profile.html">Profile</a></nav>
+<dialog id="cd"><h2>Cancel this booking?</h2><p id="cn">Your time will be released for other guests.</p><div class="row"><button class="ghost" id="keep">Keep it</button><button class="danger" id="yes">Cancel booking</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../js/shared.js"></script><script src="../../js/mybookings.js"></script>
+</body></html>
