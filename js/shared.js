@@ -1,10 +1,14 @@
 // Mock data for prototyping. Replace with a backend later.
+// Mock data for prototyping. Replace with a backend later.
+// Images: assets/images/service<id>.jpg and therapist<id>.jpg. Rename services below to match your photos.
 const Samantha={
   services:[
-    {id:1,name:'Signature Aromatherapy',mins:60,price:120},
-    {id:2,name:'Deep Tissue Restore',mins:90,price:160},
-    {id:3,name:'Hot Stone Ritual',mins:75,price:150}],
-  therapists:[{id:1,name:'Elena'},{id:2,name:'Mira'},{id:3,name:'Sofia'}],
+    {id:1,name:'Signature Aromatherapy',mins:60,price:120,tag:'Warm oils, slow strokes'},
+    {id:2,name:'Deep Tissue Restore',mins:90,price:160,tag:'Release stubborn tension'},
+    {id:3,name:'Hot Stone Therapy',mins:75,price:150,tag:'Heated basalt, deep calm'},
+    {id:4,name:'Swedish Relaxation',mins:60,price:110,tag:'Gentle, flowing, serene'},
+    {id:5,name:'Body Scrub & Glow',mins:75,price:140,tag:'Polish, hydrate, renew'}],
+  therapists:[{id:1,name:'Elena',spec:'Aromatherapy',free:true},{id:2,name:'Mira',spec:'Deep tissue',free:false},{id:3,name:'Sofia',spec:'Hot stone',free:true}],
   get:(k,d)=>{try{return JSON.parse(localStorage.getItem('sam_'+k))??d}catch(e){return d}},
   set:(k,v)=>{try{localStorage.setItem('sam_'+k,JSON.stringify(v))}catch(e){}}
 };
