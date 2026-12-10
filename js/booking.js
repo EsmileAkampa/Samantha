@@ -5,7 +5,7 @@ const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs
 const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${IMG}${f}" alt="${a}" onerror="this.remove()">`;
 const q=new URLSearchParams(location.search),rid=+q.get('reschedule')||0;
 const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);
-const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:'',step:0};
+const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:S.get('prefs',{}).pressure||'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:S.get('prefs',{}).notes||'',step:0};
 st.step=old?2:!st.svc?0:st.th===null?1:2;
 const svcO=()=>S.services.find(s=>s.id===st.svc),thO=id=>S.therapists.find(t=>t.id===id);
 const dur=()=>svcO()?svcO().mins:60,disc=()=>st.promo.trim().toUpperCase()==='WELCOME15'?.15:0,total=()=>svcO()?svcO().price*(1-disc()):0;
