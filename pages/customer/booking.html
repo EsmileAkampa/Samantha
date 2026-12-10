@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Book · Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<title>My bookings · Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/booking.css">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/mybookings.css">
 </head><body class="app">
-<main class="bk" id="app">
-  <div class="bk-top"><button class="back" id="back" aria-label="Back">&#8592;</button><div><h1 id="ttl">Book your visit</h1><small id="stp"></small></div></div>
-  <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
-  <div id="view"></div>
+<main class="mb">
+  <header><p class="eyebrow">YOUR DIARY</p><h1>My bookings</h1></header>
+  <div class="seg" id="seg"><button data-t="up" class="on">Upcoming</button><button data-t="past">Past</button></div>
+  <div id="stats"></div>
+  <div id="list"></div>
+  <div id="loy"></div>
 </main>
-<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.5 9c.3 2.8 2.7 5.2 6 6l1.3-1.3-2-1-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-1-2z" fill="currentColor" stroke="none"/></svg><span>Chat with us</span></a>
-<div class="bar" id="bar"><div><small id="bs"></small><b id="bt"></b></div><button class="solid" id="go">Continue</button></div>
-<script src="../../js/shared.js"></script><script src="../../js/booking.js"></script>
+<nav class="tabs" aria-label="Main"><a href="home.html">Home</a><a href="services.html">Treatments</a><a href="booking.html" class="book">Book</a><a href="my-bookings.html" class="on">Bookings</a><a href="profile.html">Profile</a></nav>
+<dialog id="cd"><h2>Cancel this booking?</h2><p id="cn">Your time will be released for other guests.</p><div class="row"><button class="ghost" id="keep">Keep it</button><button class="danger" id="yes">Cancel booking</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../js/shared.js"></script><script src="../../js/mybookings.js"></script>
 </body></html>
