@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),S=Samantha,OPEN=10,CLOSE=21,STEP=30,IMG='..
 const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const fmt=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+' '+(h>=12?'PM':'AM')};
 const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const money=n=>'$'+(n%1?n.toFixed(2):n),pic=(f,a)=>`<img src="${IMG}${f}" alt="${a}" onerror="this.remove()">`;
+const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${IMG}${f}" alt="${a}" onerror="this.remove()">`;
 const q=new URLSearchParams(location.search),rid=+q.get('reschedule')||0;
 const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);
 const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:'',step:0};
