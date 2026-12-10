@@ -67,4 +67,4 @@ dialog::backdrop{background:rgba(3,8,7,.82);backdrop-filter:blur(6px)}dialog .ro
 .toast{position:fixed;left:50%;bottom:6.5rem;transform:translate(-50%,20px);background:var(--pearl);color:var(--ink);padding:.7rem 1.3rem;border-radius:100px;font-size:.85rem;opacity:0;pointer-events:none;transition:.5s;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:800px){.hero{padding-inline:max(2rem,calc((100vw - 60rem)/2))}.svc{flex-basis:260px}.th{flex-basis:200px}.rail{margin:0;padding:0}}
-
+.id{display:flex;align-items:center;gap:.8rem;min-width:0}.logo{height:2.9rem;width:auto;max-width:6rem;object-fit:contain;flex:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}.hello{line-height:1.35}
