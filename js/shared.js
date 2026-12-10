@@ -1,5 +1,4 @@
 // Mock data for prototyping. Replace with a backend later.
-// Mock data for prototyping. Replace with a backend later.
 // Images: assets/images/service<id>.jpg and therapist<id>.jpg. Rename services below to match your photos.
 const Samantha={
   services:[
@@ -9,6 +8,7 @@ const Samantha={
     {id:4,name:'Swedish Relaxation',mins:60,price:110,tag:'Gentle, flowing, serene'},
     {id:5,name:'Body Scrub & Glow',mins:75,price:140,tag:'Polish, hydrate, renew'}],
   therapists:[{id:1,name:'Elena',spec:'Aromatherapy',free:true},{id:2,name:'Mira',spec:'Deep tissue',free:false},{id:3,name:'Sofia',spec:'Hot stone',free:true}],
+  WA:'256789675476',wa(t){return 'https://wa.me/'+this.WA+'?text='+encodeURIComponent(t)},
   get:(k,d)=>{try{return JSON.parse(localStorage.getItem('sam_'+k))??d}catch(e){return d}},
   set:(k,v)=>{try{localStorage.setItem('sam_'+k,JSON.stringify(v))}catch(e){}}
 };
