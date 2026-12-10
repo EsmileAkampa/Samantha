@@ -1,38 +1,37 @@
 const $=s=>document.querySelector(s),svc=id=>Samantha.services.find(s=>s.id==id),th=id=>Samantha.therapists.find(t=>t.id==id);
-const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a'},BLURB={1:'Warm oils and slow, flowing strokes.',2:'Firm, focused work on deep tension.',3:'Heated basalt to melt the day away.'};
-const SPEC={1:'Aromatherapy',2:'Deep tissue',3:'Hot stone'},AVAIL={1:true,2:false,3:true};
-const OPEN=10,CLOSE=21;
+const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a',4:'#3b5a6b',5:'#5a4a3a'},OPEN=10,CLOSE=21,IMG='../../assets/images/';
+const img=(f,alt)=>`<img src="${IMG}${f}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+// hero photo: tries likely file names for "Samantha spa" (change HERO_FILE once you know the exact name)
+const HERO_FILE=null;
+(function(){const n=['samantha-spa','Samantha-spa','Samantha spa','samantha_spa','Samantha_spa','samantha spa','samanthaspa'],e=['jpg','jpeg','png','webp'],c=[];
+ if(HERO_FILE)c.push(IMG+HERO_FILE);n.forEach(a=>e.forEach(b=>c.push(IMG+encodeURI(a)+'.'+b)));
+ (function t(i){if(i>=c.length)return;const m=new Image();m.onload=()=>$('.hero').style.setProperty('--hero',`url("${c[i]}")`);m.onerror=()=>t(i+1);m.src=c[i]})(0)})();
 // demo data: open home.html?demo=1
 if(new URLSearchParams(location.search).has('demo')){const d=new Date();d.setDate(d.getDate()+1);d.setHours(16,0,0,0);
   Samantha.set('bookings',[{id:1,serviceId:2,therapistId:1,when:d.toISOString()}]);Samantha.set('name','Guest')}
-// greeting
-const h=new Date().getHours();
-$('#hello').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-$('#name').textContent=Samantha.get('name','Welcome');
-// next appointment
+const h=new Date().getHours(),nm=Samantha.get('name','');
+$('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:'');
 function when(iso){const d=new Date(iso),n=new Date(),days=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
-  const day=days===0?'Today':days===1?'Tomorrow':d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
-  return day+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+  return (days===0?'Today':days===1?'Tomorrow':d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 function renderNext(){
-  const now=Date.now(),list=Samantha.get('bookings',[]).filter(b=>new Date(b.when)>now).sort((a,b)=>new Date(a.when)-new Date(b.when)),b=list[0],el=$('#next');
-  if(!b){el.innerHTML='<div class="card empty"><h2>Nothing booked yet</h2><p>Your next quiet hour is a few taps away.</p><div class="row" style="justify-content:center"><a class="solid" href="booking.html">Book a ritual</a></div></div>';return}
+  const now=Date.now(),b=Samantha.get('bookings',[]).filter(b=>new Date(b.when)>now).sort((a,b)=>new Date(a.when)-new Date(b.when))[0],el=$('#next');
+  if(!b){el.innerHTML='<div class="card empty"><h2>Nothing booked yet</h2><p>Your next quiet hour is a few taps away.</p><div class="row" style="justify-content:center"><a class="solid" href="booking.html">Book now</a></div></div>';return}
   const s=svc(b.serviceId),t=th(b.therapistId);
-  el.innerHTML=`<div class="card"><small>YOUR NEXT RITUAL</small><div class="when">${when(b.when)}</div><p>${s.name} with ${t.name}, ${s.mins} minutes</p>
+  el.innerHTML=`<div class="card"><small>YOUR NEXT APPOINTMENT</small><div class="when">${when(b.when)}</div><p>${s.name} with ${t.name}, ${s.mins} minutes</p>
   <div class="row"><a class="ghost" href="booking.html?reschedule=${b.id}">Reschedule</a><button class="ghost" id="cancelBtn">Cancel</button></div></div>`;
   $('#cancelBtn').onclick=()=>{$('#confirm').showModal();$('#cancelYes').onclick=()=>{Samantha.set('bookings',Samantha.get('bookings',[]).filter(x=>x.id!==b.id));$('#confirm').close();renderNext();toast('Booking cancelled')}}}
-$('#keep').onclick=()=>$('#confirm').close();
-renderNext();
-// rituals
-$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]}" data-id="${s.id}"><h3>${s.name}</h3><p>${BLURB[s.id]}</p><b>${s.mins} min · $${s.price}</b></button>`).join('');
+$('#keep').onclick=()=>$('#confirm').close();renderNext();
+$('#explore').onclick=e=>{e.preventDefault();$('#treatments').scrollIntoView({behavior:'smooth'})};
+$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]}" data-id="${s.id}">${img('service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · $${s.price}</b></div></button>`).join('');
 $('#services').onclick=e=>{const b=e.target.closest('.svc');if(b){Samantha.set('selected',{serviceId:+b.dataset.id});location.href='booking.html'}};
-// therapists
-$('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="av ${AVAIL[t.id]?'on':''}">${t.name[0]}</div><div>${t.name}</div><small>${SPEC[t.id]}</small><small>${AVAIL[t.id]?'Free today':'Booked today'}</small></button>`).join('');
+$('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="ph"><span class="badge ${t.free?'on':''}">${t.free?'Free today':'Booked today'}</span>${t.name[0]}${img('therapist'+t.id+'.jpg',t.name)}</div><div>${t.name}</div><small>${t.spec}</small></button>`).join('');
 $('#therapists').onclick=e=>{const b=e.target.closest('.th');if(b){Samantha.set('selected',{therapistId:+b.dataset.id});location.href='booking.html'}};
-// offer code copy
 $('#code').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('WELCOME15'):Promise.reject()).then(()=>toast('Code copied'),()=>toast('Code: WELCOME15'))};
-// open now
-const st=$('#status'),ho=new Date().getHours();st.textContent=ho>=OPEN&&ho<CLOSE?'Open now':'Closed, opens 10:00 AM';
+$('#status').textContent=h>=OPEN&&h<CLOSE?'Open now until 9 PM':'Closed, opens 10 AM';
+// fade sections in on scroll
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});rv.forEach(r=>io.observe(r))}else rv.forEach(r=>r.classList.add('in'));
 // one minute of calm
 let tm,left;const bd=$('#breathe');
 function endB(){clearInterval(tm);bd.close()}
