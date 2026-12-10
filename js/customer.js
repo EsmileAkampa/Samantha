@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),svc=id=>Samantha.services.find(s=>s.id==id),th=id=>Samantha.therapists.find(t=>t.id==id);
-const TONE={1:'#5a3a46',2:'#4a3a2a',3:'#43362e'},BLURB={1:'Warm oils and slow, flowing strokes.',2:'Firm, focused work on deep tension.',3:'Heated basalt to melt the day away.'};
+const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a'},BLURB={1:'Warm oils and slow, flowing strokes.',2:'Firm, focused work on deep tension.',3:'Heated basalt to melt the day away.'};
 const SPEC={1:'Aromatherapy',2:'Deep tissue',3:'Hot stone'},AVAIL={1:true,2:false,3:true};
 const OPEN=10,CLOSE=21;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
