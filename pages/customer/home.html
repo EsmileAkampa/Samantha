@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Home · Samantha</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<title>Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css">
 </head><body class="app">
-<main class="wrap">
-  <header class="top">
-    <div><p class="hello" id="hello"></p><h1 id="name">Welcome</h1></div>
+<header class="hero">
+  <div class="top">
+    <p class="hello" id="hello"></p>
     <button class="breathe-btn" id="breatheBtn" aria-label="One minute of calm"><span></span></button>
-  </header>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">SAMANTHA SPA</p>
+    <h1>Where stillness becomes a luxury.</h1>
+    <p class="lead">Massage and restoration, by appointment.</p>
+    <div class="row"><a class="solid" href="booking.html">Book now</a><a class="ghost" href="#treatments" id="explore">Explore treatments</a></div>
+    <div class="chips"><span class="status" id="status"></span><a href="tel:+10000000000">Call</a><a href="https://maps.google.com/?q=Samantha+Spa" target="_blank" rel="noopener">Directions</a></div>
+  </div>
+</header>
 
-  <section id="next" aria-live="polite"></section>
-
-  <section class="offer">
-    <h2>Your first ritual, on us.</h2>
-    <p>Enjoy 15% off your first visit. Tap the code to copy it.</p>
-    <button class="code" id="code">WELCOME15</button>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>Rituals</h2><a href="services.html">See all</a></div>
+<main class="wrap">
+  <section id="next" class="rv" aria-live="polite"></section>
+  <section id="treatments" class="rv">
+    <div class="sec-head"><h2>Treatments</h2><a href="services.html">See all</a></div>
     <div class="rail" id="services"></div>
   </section>
-
-  <section>
+  <section class="offer rv">
+    <h2>Your first visit, on us.</h2>
+    <p>Enjoy 15% off your first treatment. Tap the code to copy it.</p>
+    <button class="code" id="code">WELCOME15</button>
+  </section>
+  <section class="rv">
     <div class="sec-head"><h2>Our therapists</h2><a href="therapists.html">Meet all</a></div>
     <div class="rail" id="therapists"></div>
   </section>
-
-  <section class="visit">
-    <div class="sec-head"><h2>Visit us</h2><span class="status" id="status"></span></div>
+  <section class="visit rv">
+    <h2>Visit us</h2>
     <p>12 Rosewood Lane, Your City<br>Daily, 10:00 AM to 9:00 PM</p>
     <div class="row"><a class="ghost" href="tel:+10000000000">Call</a><a class="ghost" href="https://maps.google.com/?q=Samantha+Spa" target="_blank" rel="noopener">Directions</a></div>
   </section>
@@ -38,7 +43,7 @@
 </main>
 
 <nav class="tabs" aria-label="Main">
-  <a href="home.html" class="on">Home</a><a href="services.html">Rituals</a>
+  <a href="home.html" class="on">Home</a><a href="services.html">Treatments</a>
   <a href="booking.html" class="book">Book</a><a href="my-bookings.html">Bookings</a><a href="profile.html">Profile</a>
 </nav>
 
