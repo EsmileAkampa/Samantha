@@ -23,7 +23,7 @@ function renderNext(){
   $('#cancelBtn').onclick=()=>{$('#confirm').showModal();$('#cancelYes').onclick=()=>{Samantha.set('bookings',Samantha.get('bookings',[]).filter(x=>x.id!==b.id));$('#confirm').close();renderNext();toast('Booking cancelled')}}}
 $('#keep').onclick=()=>$('#confirm').close();renderNext();
 $('#explore').onclick=e=>{e.preventDefault();$('#treatments').scrollIntoView({behavior:'smooth'})};
-$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]}" data-id="${s.id}">${img('service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · $${s.price}</b></div></button>`).join('');
+$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]}" data-id="${s.id}">${img('service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · UGX ${s.price.toLocaleString('en-US')}</b></div></button>`).join('');
 $('#services').onclick=e=>{const b=e.target.closest('.svc');if(b){Samantha.set('selected',{serviceId:+b.dataset.id});location.href='booking.html'}};
 $('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="ph"><span class="badge ${t.free?'on':''}">${t.free?'Free today':'Booked today'}</span>${t.name[0]}${img('therapist'+t.id+'.jpg',t.name)}</div><div>${t.name}</div><small>${t.spec}</small></button>`).join('');
 $('#therapists').onclick=e=>{const b=e.target.closest('.th');if(b){Samantha.set('selected',{therapistId:+b.dataset.id});location.href='booking.html'}};
