@@ -1,6 +1,15 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>profile · Samantha</title><link rel="manifest" href="../../manifest.json"><meta name="theme-color" content="#14100F">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"></head>
-<body><main class="page"><h1>profile</h1><p>Coming soon</p></main>
-<script src="../../js/shared.js"></script><script src="../../js/customer.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile · Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/profile.css">
+</head><body class="app">
+<main class="pf" id="pf"></main>
+<input type="file" id="file" accept="image/*" hidden>
+<nav class="tabs" aria-label="Main"><a href="home.html">Home</a><a href="services.html">Treatments</a><a href="booking.html" class="book">Book</a><a href="my-bookings.html">Bookings</a><a href="profile.html" class="on">Profile</a></nav>
+<dialog id="ed"><h2>Your details</h2><label class="f"><span>FULL NAME</span><input id="e-name" autocomplete="name"></label><label class="f"><span>PHONE OR WHATSAPP</span><input id="e-phone" type="tel" autocomplete="tel"></label><label class="f"><span>EMAIL</span><input id="e-email" type="email" autocomplete="email"></label><div class="row"><button class="ghost" id="e-cancel">Cancel</button><button class="solid" id="e-save">Save</button></div></dialog>
+<dialog id="clr"><h2>Clear your data?</h2><p>This removes your details, preferences and bookings from this device.</p><div class="row"><button class="ghost" id="c-no">Keep</button><button class="danger" id="c-yes">Clear everything</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../js/shared.js"></script><script src="../../js/profile.js"></script>
+</body></html>
