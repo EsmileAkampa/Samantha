@@ -1,7 +1,16 @@
-:root{--ink:#14100F;--plum:#2A1B22;--gold:#D4B483;--gold-dim:#8F7650;--pearl:#F1EBE3;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+:root{
+ --ink:#06100F;--deep:#0C1C1A;--plum:#0F2723;            /* midnight jade surfaces */
+ --jade:#5FD8BC;--jade-rgb:95,216,188;                    /* luminous accent */
+ --gold:#E3C58F;--gold-rgb:227,197,143;                   /* warm champagne accent */
+ --gold-dim:#7A948B;                                      /* muted sage text/lines */
+ --pearl:#EAF2EE;--pearl-rgb:234,242,238;
+ --orb:radial-gradient(circle at 36% 30%,#fff6e2,#7BE6CC 34%,#17806F 70%,#0A3F38);
+ --btn:linear-gradient(135deg,#F3E3BE,#D8B67F);
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--ink);color:var(--pearl);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+:focus-visible{outline:1px solid var(--jade);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
