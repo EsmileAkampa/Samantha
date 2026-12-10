@@ -1,5 +1,5 @@
 // v3: network-first, so redirects (Cloudflare strips ".html") never break navigation.
-const C='samantha-v3';
+const C='sonia-v1';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

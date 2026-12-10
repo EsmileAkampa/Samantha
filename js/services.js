@@ -4,7 +4,7 @@ const FAQ=[['What should I wear?','Whatever feels comfortable. You are draped wi
 const im=(f,c)=>`<img src="${IMG}${f}" alt="" ${c?`class="${c}" `:''}loading="lazy" onerror="this.remove()">`;
 let mood='All',opened=false;
 $('#moods').innerHTML=['All',...new Set(S.services.map(s=>s.mood))].map(m=>`<button data-m="${m}" class="${m==='All'?'on':''}">${m}</button>`).join('');
-$('#guide').href=S.wa("Hello Samantha, I'm not sure which treatment suits me. Could you recommend one?");
+$('#guide').href=S.wa("Hello Sonia, I'm not sure which treatment suits me. Could you recommend one?");
 function list(){$('#list').innerHTML=S.services.filter(s=>mood==='All'||s.mood===mood).map(s=>`<a class="tc rv" href="#t${s.id}" style="--tone:${TONE[s.id]}">${im('service'+s.id+'.jpg')}<span class="no">0${s.id}</span><div class="tb"><small>${s.mood.toUpperCase()}</small><h3>${s.name}</h3><p>${s.tag}</p><span class="meta">${s.mins} min · ${money(s.price)}</span></div></a>`).join('');reveal()}
 function reveal(){const r=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver' in window))return r.forEach(x=>x.classList.add('in'));
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});r.forEach(x=>io.observe(x))}
@@ -18,7 +18,7 @@ function open(id){const s=S.services.find(x=>x.id==id);if(!s)return close();cons
   <h3>Your journey</h3><div class="tl">${s.flow.map(f=>`<div><small>${f[1]} MIN</small><br>${f[0]}</div>`).join('')}</div>
   <h3>Pairs beautifully with</h3><button class="pair" data-p="${p.id}">${im('service'+p.id+'.jpg')}<span><small>${p.mood.toUpperCase()}</small><b>${p.name}</b></span></button>
   <h3>Good to know</h3>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`;
-  $('.x').style.display='';$('.sbar').innerHTML=`<div><small>${s.mins} min</small><b>${money(s.price)}</b></div><a class="wa2" target="_blank" rel="noopener" aria-label="Ask on WhatsApp" href="${S.wa('Hello Samantha, I would like to know more about '+s.name+'.')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5z"/></svg></a><button class="solid" id="bk">Book this</button>`;
+  $('.x').style.display='';$('.sbar').innerHTML=`<div><small>${s.mins} min</small><b>${money(s.price)}</b></div><a class="wa2" target="_blank" rel="noopener" aria-label="Ask on WhatsApp" href="${S.wa('Hello Sonia, I would like to know more about '+s.name+'.')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5z"/></svg></a><button class="solid" id="bk">Book this</button>`;
   $('#bk').onclick=()=>{S.set('selected',{serviceId:s.id});location.href='booking.html'};
   sh.scrollTop=0;sh.classList.add('open');document.body.classList.add('lock');
   const g=sh.querySelector('.gal'),d=sh.querySelector('.dots'),upd=()=>{const n=g.querySelectorAll('img').length,i=Math.round(g.scrollLeft/g.clientWidth);d.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join(''):''};
