@@ -1,8 +1,9 @@
+Samantha.ready.then(()=>{
 const $=s=>document.querySelector(s),S=Samantha,OPEN=10,CLOSE=21,STEP=30,IMG='../../assets/images/';
 const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const fmt=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+' '+(h>=12?'PM':'AM')};
 const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${IMG}${f}" alt="${a}" onerror="this.remove()">`;
+const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${S.img(f)}" alt="${a}" onerror="this.remove()">`;
 const q=new URLSearchParams(location.search),rid=+q.get('reschedule')||0;
 const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);
 const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:S.get('prefs',{}).pressure||'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:S.get('prefs',{}).notes||'',step:0};
@@ -26,9 +27,9 @@ function chrome(){$('#stp').textContent='STEP '+(st.step+1)+' OF 4';$('#ttl').te
 function sum(){const s=svcO();if(!s||!$('#sum'))return;$('#sum').innerHTML=`<div><span>${s.name}</span><span>${money(s.price)}</span></div><div><span>${dlabel(st.day)}, ${fmt(st.time)}</span><span>${s.mins} min</span></div>`+
   (disc()?`<div><span>Welcome offer</span><span>-${money(s.price*disc())}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${money(total())}</span></div>`}
 function render(){const v=$('#view');let h=`<h2 class="view-h">${TT[st.step]}</h2>`;
-  if(st.step===0)h+='<p class="sub">Each one is a quiet hour well spent.</p>'+S.services.map(s=>`<button class="opt ${st.svc===s.id?'on':''}" data-a="svc" data-v="${s.id}"><span class="th2">${pic('service'+s.id+'.jpg',s.name)}</span><span class="ot"><b>${s.name}</b><small>${s.tag}</small></span><span class="pr">${money(s.price)}<small>${s.mins} min</small></span></button>`).join('');
+  if(st.step===0)h+='<p class="sub">Each one is a quiet hour well spent.</p>'+S.services.map(s=>`<button class="opt ${st.svc===s.id?'on':''}" data-a="svc" data-v="${s.id}"><span class="th2">${pic(s.img||'service'+s.id+'.jpg',s.name)}</span><span class="ot"><b>${s.name}</b><small>${s.tag}</small></span><span class="pr">${money(s.price)}<small>${s.mins} min</small></span></button>`).join('');
   if(st.step===1)h+='<p class="sub">Choose someone, or let us match you.</p><button class="opt '+(st.th===0?'on':'')+'" data-a="th" data-v="0"><span class="th2 round any">&#10022;</span><span class="ot"><b>First available</b><small>More times to choose from</small></span></button>'+
-    S.therapists.map(t=>`<button class="opt ${st.th===t.id?'on':''}" data-a="th" data-v="${t.id}"><span class="th2 round">${t.name[0]}${pic('therapist'+t.id+'.jpg',t.name)}</span><span class="ot"><b>${t.name}</b><small>${t.spec}</small></span></button>`).join('');
+    S.therapists.map(t=>`<button class="opt ${st.th===t.id?'on':''}" data-a="th" data-v="${t.id}"><span class="th2 round">${t.name[0]}${pic(t.photo||'therapist'+t.id+'.jpg',t.name)}</span><span class="ot"><b>${t.name}</b><small>${t.spec}</small></span></button>`).join('');
   if(st.step===2){if(!st.day){for(let i=0;i<14&&!st.day;i++){const d=new Date();d.setDate(d.getDate()+i);if(slotsOf(key(d)).some(x=>x[1]))st.day=key(d)}}
     let ds='';for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=key(d);ds+=`<button class="day ${st.day===k?'on':''}" data-a="day" data-v="${k}">${d.toLocaleDateString([], {weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString([], {month:'short'})}</button>`}
     const sl=st.day?slotsOf(st.day):[];h+=`<div class="days">${ds}</div>`+(sl.some(x=>x[1])?'<div class="slots">'+sl.map(([m,a])=>`<button class="slot ${st.time===m?'on':''} ${a?'':'off'}" ${a?'':'disabled'} data-a="time" data-v="${m}">${fmt(m)}</button>`).join('')+'</div>':'<p class="none">Fully booked this day. Try another, or <a href="'+S.wa('Hello Samantha, are there any cancellations for '+(svcO()?svcO().name:'a treatment')+'?')+'" style="color:var(--jade)">ask us on WhatsApp</a>.</p>')}
@@ -55,3 +56,4 @@ function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.
   $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Samantha Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
 render();
+});
