@@ -1,6 +1,24 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>login · Samantha</title><link rel="manifest" href="../../manifest.json"><meta name="theme-color" content="#14100F">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"></head>
-<body><main class="page"><h1>login</h1><p>Coming soon</p></main>
-<script src="../../js/shared.js"></script><script src="../../js/customer.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in · Massage by Sonia Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<link rel="icon" href="../../assets/icons/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/auth.css">
+</head><body class="app au-body">
+<main class="au">
+  <div class="au-bg"></div>
+  <section class="au-card">
+    <img class="au-logo" src="../../assets/icons/icon.png" alt="" onerror="this.remove()">
+    <p class="eyebrow">MASSAGE BY SONIA SPA</p>
+    <h1 id="h">Welcome back</h1><p class="au-sub" id="sub"></p>
+    <div class="au-tabs" id="tabs"><button type="button" data-t="in">Sign in</button><button type="button" data-t="up">Create account</button></div>
+    <form id="f" novalidate><div id="fields"></div><p class="au-msg" id="msg" role="alert"></p><button class="solid au-go" id="go" type="submit">Sign in</button></form>
+    <button class="au-link" id="forgot" type="button">Forgot your password?</button>
+    <div class="au-or"><span>or</span></div>
+    <button class="ghost au-guest" id="guest" type="button">Continue as guest</button>
+    <p class="au-note">Guests can book too. Create an account any time to keep your bookings safe.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/shared.js"></script><script src="../../js/auth.js"></script>
+</body></html>
