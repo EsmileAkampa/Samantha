@@ -8,9 +8,6 @@ const HERO_FILE=null;
 (function(){const n=['samantha-spa','Samantha-spa','Samantha spa','samantha_spa','Samantha_spa','samantha spa','samanthaspa'],e=['jpg','jpeg','png','webp'],c=[];
  if(HERO_FILE)c.push(IMG+HERO_FILE);n.forEach(a=>e.forEach(b=>c.push(IMG+encodeURI(a)+'.'+b)));
  (function t(i){if(i>=c.length)return;const m=new Image();m.onload=()=>$('.hero').style.setProperty('--hero',`url("${c[i]}")`);m.onerror=()=>t(i+1);m.src=c[i]})(0)})();
-// demo data: open home.html?demo=1
-if(new URLSearchParams(location.search).has('demo')){const d=new Date();d.setDate(d.getDate()+1);d.setHours(16,0,0,0);
-  Samantha.set('bookings',[{id:1,serviceId:2,therapistId:1,when:d.toISOString()}]);Samantha.set('name','Guest')}
 const h=new Date().getHours(),nm=Samantha.get('name','');
 $('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:'');
 function when(iso){const d=new Date(iso),n=new Date(),days=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
@@ -18,10 +15,10 @@ function when(iso){const d=new Date(iso),n=new Date(),days=Math.round((new Date(
 function renderNext(){
   const now=Date.now(),b=Samantha.get('bookings',[]).filter(b=>new Date(b.when)>now).sort((a,b)=>new Date(a.when)-new Date(b.when))[0],el=$('#next');
   if(!b){el.innerHTML='<div class="card empty"><h2>Nothing booked yet</h2><p>Your next quiet hour is a few taps away.</p><div class="row" style="justify-content:center"><a class="solid" href="booking.html">Book now</a></div></div>';return}
-  const s=svc(b.serviceId),t=th(b.therapistId);
+  const s=svc(b.serviceId)||{name:'Treatment',mins:60},t=th(b.therapistId)||{name:'our team'};
   el.innerHTML=`<div class="card"><small>YOUR NEXT APPOINTMENT</small><div class="when">${when(b.when)}</div><p>${s.name} with ${t.name}, ${s.mins} minutes</p>
   <div class="row"><a class="ghost" href="booking.html?reschedule=${b.id}">Reschedule</a><button class="ghost" id="cancelBtn">Cancel</button></div></div>`;
-  $('#cancelBtn').onclick=()=>{$('#confirm').showModal();$('#cancelYes').onclick=()=>{Samantha.set('bookings',Samantha.get('bookings',[]).filter(x=>x.id!==b.id));$('#confirm').close();renderNext();toast('Booking cancelled')}}}
+  $('#cancelBtn').onclick=()=>{$('#confirm').showModal();$('#cancelYes').onclick=async()=>{try{const x=await sb.rpc('cancel_booking',{p_id:b.id});if(x.error)throw x.error;await Samantha.syncBookings();$('#confirm').close();renderNext();toast('Booking cancelled')}catch(e){$('#confirm').close();toast('Could not cancel. Please message us on WhatsApp.')}}}}
 $('#keep').onclick=()=>$('#confirm').close();renderNext();
 $('#explore').onclick=e=>{e.preventDefault();$('#treatments').scrollIntoView({behavior:'smooth'})};
 $('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]||'#1c6b5c'}" data-id="${s.id}">${img(s.img||'service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · UGX ${s.price.toLocaleString('en-US')}</b></div></button>`).join('');
