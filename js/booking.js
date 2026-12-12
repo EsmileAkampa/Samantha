@@ -2,17 +2,20 @@ Samantha.ready.then(()=>{
 const $=s=>document.querySelector(s),S=Samantha,OPEN=10,CLOSE=21,STEP=30,IMG='../../assets/images/';
 const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const fmt=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+' '+(h>=12?'PM':'AM')};
-const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${S.img(f)}" alt="${a}" onerror="this.remove()">`;
-const q=new URLSearchParams(location.search),rid=+q.get('reschedule')||0;
+const q=new URLSearchParams(location.search),rid=q.get('reschedule')||'';
 const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);
 const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:S.get('prefs',{}).pressure||'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:S.get('prefs',{}).notes||'',step:0};
 st.step=old?2:!st.svc?0:st.th===null?1:2;
 const svcO=()=>S.services.find(s=>s.id===st.svc),thO=id=>S.therapists.find(t=>t.id===id);
 const dur=()=>svcO()?svcO().mins:60,disc=()=>st.promo.trim().toUpperCase()==='WELCOME15'?.15:0,total=()=>svcO()?svcO().price*(1-disc()):0;
 const dlabel=k=>new Date(k+'T00:00').toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'});
-function free(t,k,m){const own=S.get('bookings',[]).some(b=>{if(b.id===rid)return false;const d=new Date(b.when);if(key(d)!==k)return false;
-  const s=d.getHours()*60+d.getMinutes(),e=s+(S.services.find(x=>x.id===b.serviceId)||{mins:60}).mins;return m<e&&m+dur()>s});return !own&&hs(k+m+t)%4!==0}
+let busy=[];
+async function loadBusy(){try{const a=new Date();a.setHours(0,0,0,0);const r=await sb.rpc('get_busy_slots',{p_from:a.toISOString(),p_to:new Date(a.getTime()+16*864e5).toISOString()});if(r.error)throw r.error;
+  busy=r.data.map(x=>({t:x.therapist_id,s:new Date(x.starts_at).getTime(),e:new Date(x.ends_at).getTime()}))}catch(e){busy=[]}}
+function free(t,k,m){const s=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),Math.floor(m/60),m%60).getTime(),e=s+dur()*6e4;
+  if(busy.some(x=>x.t===t&&x.s<e&&x.e>s&&!(old&&x.t===old.therapistId&&x.s===new Date(old.when).getTime())))return false;
+  return !S.get('bookings',[]).some(b=>{if(b.id===rid)return false;const d=new Date(b.when);if(key(d)!==k)return false;const bs=d.getHours()*60+d.getMinutes(),be=bs+(S.services.find(x=>x.id===b.serviceId)||{mins:60}).mins;return m<be&&m+dur()>bs})}
 function ok(k,m){const n=new Date();if(k===key(n)&&m<n.getHours()*60+n.getMinutes()+60)return false;
   return st.th>0?free(st.th,k,m):S.therapists.some(t=>free(t.id,k,m))}
 const slotsOf=k=>{const a=[];for(let m=OPEN*60;m+dur()<=CLOSE*60;m+=STEP)a.push([m,ok(k,m)]);return a};
@@ -22,7 +25,7 @@ const ctx=()=>{const s=svcO(),t=thO(st.th);let m='Hello Samantha, ';if(!s)return
 const TT=['Choose a treatment','Choose your therapist','Pick a day and time','Your details'];
 function chrome(){$('#stp').textContent='STEP '+(st.step+1)+' OF 4';$('#ttl').textContent=old?'Reschedule':'Book your visit';
   document.querySelectorAll('.prog i').forEach((i,n)=>i.classList.toggle('on',n<=st.step));
-  $('#go').textContent=st.step===3?(old?'Confirm change':'Confirm booking'):'Continue';$('#go').disabled=!valid();
+  $('#go').textContent=(old?st.step===2:st.step===3)?(old?'Confirm change':'Confirm booking'):'Continue';$('#go').disabled=!valid();
   $('#bs').textContent=svcO()?svcO().name+' · '+dur()+' min':'Nothing selected yet';$('#bt').textContent=svcO()?money(total()):'';$('#wa').href=S.wa(ctx())}
 function sum(){const s=svcO();if(!s||!$('#sum'))return;$('#sum').innerHTML=`<div><span>${s.name}</span><span>${money(s.price)}</span></div><div><span>${dlabel(st.day)}, ${fmt(st.time)}</span><span>${s.mins} min</span></div>`+
   (disc()?`<div><span>Welcome offer</span><span>-${money(s.price*disc())}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${money(total())}</span></div>`}
@@ -42,12 +45,20 @@ $('#view').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a==='svc'){st.svc=+x;st.time=null}if(a==='th'){st.th=+x;st.time=null}if(a==='day'){st.day=x;st.time=null}if(a==='time')st.time=+x;if(a==='pr')st.pr=x;
   if(a==='svc'||a==='th'){render();setTimeout(()=>{if(valid()){st.step++;render()}},350)}else render()};
 $('#view').oninput=e=>{const m={name:'name',phone:'phone',notes:'notes',promo:'promo'}[e.target.id];if(m){st[m]=e.target.value;sum();chrome()}};
-$('#back').onclick=()=>st.step?(st.step--,render()):history.length>1?history.back():location.href='home.html';
-$('#go').onclick=()=>{if(!valid())return;if(st.step<3){st.step++;render();scrollTo(0,0);return}confirm2()};
-function confirm2(){const k=st.day,m=st.time,d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),Math.floor(m/60),m%60);
-  const tid=st.th>0?st.th:(S.therapists.find(t=>free(t.id,k,m))||S.therapists[0]).id,id=old?old.id:Date.now(),ref='SAM-'+id.toString(36).toUpperCase().slice(-5);
-  const b={id,ref,serviceId:st.svc,therapistId:tid,when:d.toISOString(),name:st.name,phone:st.phone,pressure:st.pr,notes:st.notes,promo:disc()?'WELCOME15':'',total:total()};
-  S.set('bookings',S.get('bookings',[]).filter(x=>x.id!==id).concat(b));S.set('name',st.name.trim().split(' ')[0]);S.set('phone',st.phone);S.set('selected',{});done(b,d)}
+$('#back').onclick=()=>st.step>(old?2:0)?(st.step--,render()):history.length>1?history.back():location.href='home.html';
+$('#go').onclick=()=>{if(!valid())return;if(st.step<(old?2:3)){st.step++;render();scrollTo(0,0);return}confirm2()};
+const ERR={slot_taken:'Sorry, that time was just taken. Please choose another.',outside_hours:'That time is outside our opening hours.',in_the_past:'That time has already passed.',service_unavailable:'That treatment is not available right now.',cannot_reschedule:'This booking can no longer be changed.'};
+function note(m){let t=$('#toast');if(!t){document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');t=$('#toast')}t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3800)}
+async function confirm2(){const k=st.day,m=st.time,d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),Math.floor(m/60),m%60),go=$('#go');
+  go.disabled=true;go.textContent='Confirming...';
+  try{await ensureSession();let x;
+    if(old)x=await sb.rpc('reschedule_booking',{p_id:old.id,p_starts_at:d.toISOString()});
+    else x=await sb.rpc('create_booking',{p_service_id:st.svc,p_therapist_id:st.th||null,p_starts_at:d.toISOString(),p_name:st.name.trim(),p_phone:st.phone.trim(),p_pressure:st.pr,p_notes:st.notes||null,p_promo:st.promo.trim()||null});
+    if(x.error)throw x.error;const r=x.data;
+    if(!old){S.set('name',st.name.trim().split(' ')[0]);S.set('phone',st.phone)}S.set('selected',{});await S.syncBookings();
+    done({id:r.id,ref:r.ref,serviceId:r.service_id,therapistId:r.therapist_id,name:st.name||S.get('fullname',S.get('name',''))},new Date(r.starts_at))
+  }catch(e){const c=(e&&e.message)||'';const key2=Object.keys(ERR).find(z=>c.includes(z));note(ERR[key2]||'We could not complete the booking. Please try again or message us on WhatsApp.');
+    if(key2==='slot_taken'||key2==='outside_hours'){await loadBusy();st.time=null;st.step=2;render()}else chrome()}}
 function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.mins*6e4),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
   const msg=`Hello Samantha, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
   ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
@@ -55,5 +66,5 @@ function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.
   <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
   $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Samantha Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
-render();
+loadBusy().then(render);
 });
