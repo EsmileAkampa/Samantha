@@ -1,3 +1,4 @@
+Samantha.ready.then(()=>{
 const $=s=>document.querySelector(s),S=Samantha,esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 if(!S.get('since',0))S.set('since',Date.now());
@@ -34,3 +35,4 @@ $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileR
 $('#c-no').onclick=()=>$('#clr').close();
 $('#c-yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('sam_')).forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch(x){}$('#clr').close();S.set('since',Date.now());render();toast('Data cleared')};
 render();
+});
