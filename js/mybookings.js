@@ -4,8 +4,6 @@ const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),fmt=d=>d.toLocaleTim
 const pic=(f)=>`<img src="${S.img(f)}" alt="" loading="lazy" onerror="this.remove()">`;
 let tab='up',cur=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-if(new URLSearchParams(location.search).has('demo')){const d=(n,h)=>{const x=new Date();x.setDate(x.getDate()+n);x.setHours(h,0,0,0);return x.toISOString()};
-  S.set('bookings',[{id:1,ref:'SAM-4F7K2',serviceId:2,therapistId:1,when:d(1,16),pressure:'Firm',notes:'Tight left shoulder',total:220000},{id:2,ref:'SAM-9QL3A',serviceId:1,therapistId:3,when:d(-6,11),total:150000},{id:3,ref:'SAM-2MZ8C',serviceId:3,therapistId:1,when:d(-21,15),total:200000}])}
 const all=()=>S.get('bookings',[]).map(b=>{const s=S.services.find(x=>x.id===b.serviceId)||{name:'Treatment',mins:60,price:0},d=new Date(b.when);
   return {...b,s,t:S.therapists.find(x=>x.id===b.therapistId)||{name:'Our team'},d,e:new Date(d.getTime()+s.mins*6e4),ref:b.ref||'SAM-'+b.id.toString(36).toUpperCase().slice(-5)}});
 const count=b=>{const ms=b.d-Date.now();if(ms<=0)return 'In progress';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`In ${d}d ${h}h`:h?`In ${h}h ${m}m`:`In ${m} min`};
@@ -27,6 +25,6 @@ $('#list').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const x
     const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${x.ref}@samantha\r\nDTSTART:${f(x.d)}\r\nDTEND:${f(x.e)}\r\nSUMMARY:${x.s.name} at Samantha Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}};
 $('#keep').onclick=()=>$('#cd').close();
-$('#yes').onclick=()=>{S.set('bookings',S.get('bookings',[]).filter(b=>b.id!==cur.id));$('#cd').close();render();toast('Booking cancelled')};
+$('#yes').onclick=async()=>{try{const x=await sb.rpc('cancel_booking',{p_id:cur.id});if(x.error)throw x.error;await S.syncBookings();$('#cd').close();render();toast('Booking cancelled')}catch(e){$('#cd').close();toast('Could not cancel. Please message us on WhatsApp.')}};
 render();setInterval(render,6e4);
 });
