@@ -1,6 +1,7 @@
+Samantha.ready.then(()=>{
 const $=s=>document.querySelector(s),svc=id=>Samantha.services.find(s=>s.id==id),th=id=>Samantha.therapists.find(t=>t.id==id);
 const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a',4:'#3b5a6b',5:'#5a4a3a'},OPEN=10,CLOSE=21,IMG='../../assets/images/';
-const img=(f,alt)=>`<img src="${IMG}${f}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
+const img=(f,alt)=>`<img src="${Samantha.img(f)}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 // hero photo: tries likely file names for "Samantha spa" (change HERO_FILE once you know the exact name)
 const HERO_FILE=null;
@@ -23,9 +24,9 @@ function renderNext(){
   $('#cancelBtn').onclick=()=>{$('#confirm').showModal();$('#cancelYes').onclick=()=>{Samantha.set('bookings',Samantha.get('bookings',[]).filter(x=>x.id!==b.id));$('#confirm').close();renderNext();toast('Booking cancelled')}}}
 $('#keep').onclick=()=>$('#confirm').close();renderNext();
 $('#explore').onclick=e=>{e.preventDefault();$('#treatments').scrollIntoView({behavior:'smooth'})};
-$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]}" data-id="${s.id}">${img('service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · UGX ${s.price.toLocaleString('en-US')}</b></div></button>`).join('');
+$('#services').innerHTML=Samantha.services.map(s=>`<button class="svc" style="--tone:${TONE[s.id]||'#1c6b5c'}" data-id="${s.id}">${img(s.img||'service'+s.id+'.jpg',s.name)}<div class="svc-b"><h3>${s.name}</h3><p>${s.tag}</p><b>${s.mins} min · UGX ${s.price.toLocaleString('en-US')}</b></div></button>`).join('');
 $('#services').onclick=e=>{const b=e.target.closest('.svc');if(b){Samantha.set('selected',{serviceId:+b.dataset.id});location.href='booking.html'}};
-$('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="ph"><span class="badge ${t.free?'on':''}">${t.free?'Free today':'Booked today'}</span>${t.name[0]}${img('therapist'+t.id+'.jpg',t.name)}</div><div>${t.name}</div><small>${t.spec}</small></button>`).join('');
+$('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="ph"><span class="badge ${t.free?'on':''}">${t.free?'Free today':'Booked today'}</span>${t.name[0]}${img(t.photo||'therapist'+t.id+'.jpg',t.name)}</div><div>${t.name}</div><small>${t.spec}</small></button>`).join('');
 $('#therapists').onclick=e=>{const b=e.target.closest('.th');if(b){Samantha.set('selected',{therapistId:+b.dataset.id});location.href='booking.html'}};
 $('#code').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('WELCOME15'):Promise.reject()).then(()=>toast('Code copied'),()=>toast('Code: WELCOME15'))};
 $('#status').textContent=h>=OPEN&&h<CLOSE?'Open now until 9 PM':'Closed, opens 10 AM';
@@ -38,3 +39,4 @@ function endB(){clearInterval(tm);bd.close()}
 $('#breatheBtn').onclick=()=>{left=60;$('#btimer').textContent=left;bd.showModal();
   tm=setInterval(()=>{left--;$('#btimer').textContent=left;$('#bcue').textContent=Math.floor((60-left)/4)%2?'Breathe out':'Breathe in';if(left<=0){endB();toast('Welcome back')}},1000)};
 $('#bclose').onclick=endB;bd.addEventListener('close',()=>clearInterval(tm));
+});
