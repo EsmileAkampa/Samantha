@@ -27,4 +27,19 @@ const Samantha={
   get:(k,d)=>{try{return JSON.parse(localStorage.getItem('sam_'+k))??d}catch(e){return d}},
   set:(k,v)=>{try{localStorage.setItem('sam_'+k,JSON.stringify(v))}catch(e){}}
 };
+// Image helper: accepts a bare filename, an "assets/..." path or a full URL.
+Samantha.img=f=>/^(https?:|\/)/.test(f)?f:(f.startsWith('assets/')?'../../'+f:'../../assets/images/'+f);
+// Catalogue (treatments + therapists) comes from Supabase. Falls back to the last saved copy, then the built-in seed above.
+const mapS=s=>({id:s.id,name:s.name,mins:s.duration_mins,price:s.price_ugx,mood:s.mood||'',tag:s.tag||'',desc:s.description||'',inc:s.includes||[],best:s.best_for||[],
+  flow:(s.journey||[]).map(j=>[j.step,j.mins]),img:s.image_url||'',imgs:(s.service_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(x=>x.url)});
+const mapT=t=>({id:t.id,name:t.name,spec:t.specialty||'',free:true,photo:t.photo_url||''});
+Samantha.ready=(async()=>{
+  const fetchAll=(async()=>{if(typeof sb==='undefined')throw 0;
+    const [sv,th]=await Promise.all([sb.from('services').select('*,service_images(url,sort_order)').eq('is_active',true).order('sort_order'),sb.from('therapists').select('*').eq('is_active',true).order('sort_order')]);
+    if(sv.error||th.error||!sv.data.length)throw 0;const d={services:sv.data.map(mapS),therapists:th.data.map(mapT)};Samantha.set('cat',d);return d})();
+  fetchAll.catch(()=>{});
+  const c=Samantha.get('cat',null);let d=null;
+  try{d=await Promise.race([fetchAll,new Promise((_,r)=>setTimeout(r,c?1200:4000))])}catch(e){d=c}
+  if(d){Samantha.services=d.services;Samantha.therapists=d.therapists}
+})();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
