@@ -7,15 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/admin.css">
 </head><body class="ad ad-hide">
-<main class="ad-dash">
-  <header class="ad-top"><div><p class="ad-eyebrow">MASSAGE BY SONIA SPA</p><h1>Dashboard</h1></div><button class="ad-out" id="so">Sign out</button></header>
-  <section class="ad-panel"><h2>Welcome, <span id="who"></span></h2><p>You are signed in as <b id="em"></b> (<span id="role"></span>). Bookings, treatments, therapists and customers are coming next.</p></section>
+<div id="shell"></div>
+<main class="ad-main">
+  <header class="ad-head"><div><p class="ad-eyebrow" id="date"></p><h1 id="hi">Dashboard</h1></div></header>
+  <section class="kpis" id="kpis"></section>
+  <div class="ad-grid">
+    <section class="ad-panel wide"><h2>Today's schedule</h2><div id="today"></div></section>
+    <section class="ad-panel"><h2>Booked revenue, last 14 days</h2><div id="chart"></div></section>
+    <section class="ad-panel"><h2>Coming up</h2><div id="soon"></div></section>
+    <section class="ad-panel"><h2>Popular treatments this month</h2><div id="top"></div></section>
+    <section class="ad-panel"><h2>Therapists today</h2><div id="staff"></div></section>
+  </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/admin.js"></script>
-<script>
-Admin.guard().then(a=>{document.body.classList.remove('ad-hide');$=s=>document.querySelector(s);
-  document.getElementById('who').textContent=(a.profile.full_name||a.user.email).split(' ')[0];
-  document.getElementById('em').textContent=a.user.email;document.getElementById('role').textContent=a.profile.role;
-  document.getElementById('so').onclick=Admin.signOut});
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/admin.js"></script><script src="../../js/dashboard.js"></script>
 </body></html>
