@@ -1,6 +1,25 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin bookings · Samantha</title><link rel="manifest" href="../../manifest.json"><meta name="theme-color" content="#14100F">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/admin.css"></head>
-<body><main class="page"><h1>Admin bookings</h1><p>Coming soon</p></main>
-<script src="../../js/shared.js"></script><script src="../../js/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bookings · Massage by Sonia Spa</title><meta name="theme-color" content="#F1F6F4">
+<link rel="icon" href="../../assets/icons/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/admin.css">
+</head><body class="ad ad-hide">
+<div id="shell"></div>
+<main class="ad-main">
+  <header class="ad-head hrow"><div><p class="ad-eyebrow">MANAGE</p><h1>Bookings</h1></div><div class="hact"><button class="ad-btn sm" id="add">+ New booking</button><button class="ad-out" id="csv">Export</button></div></header>
+  <section class="flt">
+    <input class="fi" id="q" type="search" placeholder="Search name, phone or booking code">
+    <div class="fc" id="range"></div>
+    <div class="frow"><input class="fi" id="day" type="date" aria-label="Pick a day"><select class="fi" id="th"></select><select class="fi" id="sv"></select></div>
+    <div class="fc" id="stat"></div>
+  </section>
+  <p class="muted" id="count"></p>
+  <div id="list"></div>
+  <div class="center"><button class="ad-out" id="more" hidden>Load more</button></div>
+</main>
+<dialog class="ad-dlg" id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/admin.js"></script><script src="../../js/adminbookings.js"></script>
+</body></html>
