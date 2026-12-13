@@ -20,3 +20,7 @@ const Admin={
     <nav>${L.map(([f,n])=>`<a href="${f}.html" class="${f===active?'on':''}">${n}</a>`).join('')}</nav><p class="ad-who">${Admin.esc(profile.full_name||'')}</p></aside>`;
     document.getElementById('so').onclick=Admin.signOut}
 };
+// ---- photo helpers (Supabase Storage bucket "treatments", created by supabase/admin-treatments.sql) ----
+Admin.shrink=(f,max=1600)=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('resize')),'image/jpeg',.82)};i.onerror=()=>no(new Error('read'));i.src=u});
+Admin.upload=async(f,folder='',max=1600)=>{const b=await Admin.shrink(f,max),p=(folder?folder+'/':'')+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg',r=await sb.storage.from('treatments').upload(p,b,{contentType:'image/jpeg',cacheControl:'31536000'});if(r.error)throw r.error;return sb.storage.from('treatments').getPublicUrl(p).data.publicUrl};
+Admin.storagePath=u=>{const k='/object/public/treatments/',i=(u||'').indexOf(k);return i<0?null:decodeURIComponent(u.slice(i+k.length))};
