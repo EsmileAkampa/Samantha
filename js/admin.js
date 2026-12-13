@@ -8,5 +8,15 @@ const Admin={
     if(error||!p||!['admin','staff'].includes(p.role)){await sb.auth.signOut();return Admin.out('denied')}
     return {user:s.user,profile:p};
   },
-  async signOut(){await sb.auth.signOut();location.replace('login.html')}
+  async signOut(){await sb.auth.signOut();location.replace('login.html')},
+  esc:t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+  money:n=>'UGX '+Math.round(n||0).toLocaleString('en-US'),
+  wa(phone,text){let d=(phone||'').replace(/\D/g,'');if(d.startsWith('0'))d='256'+d.slice(1);return d?`https://wa.me/${d}?text=${encodeURIComponent(text||'')}`:'#'},
+  toast(m){let t=document.getElementById('adt');if(!t){document.body.insertAdjacentHTML('beforeend','<div class="ad-toast" id="adt"></div>');t=document.getElementById('adt')}t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)},
+  // Sidebar (desktop) or top menu (phone). Put <div id="shell"></div> at the top of <body>.
+  shell(active,profile){
+    const L=[['dashboard','Dashboard'],['bookings','Bookings'],['services','Treatments'],['therapists','Therapists'],['customers','Customers'],['settings','Settings']];
+    document.getElementById('shell').innerHTML=`<aside class="ad-side"><div class="ad-brand"><img src="../../assets/icons/icon.png" alt="" onerror="this.remove()"><span>Sonia Spa<small>ADMIN</small></span><button class="ad-so" id="so">Sign out</button></div>
+    <nav>${L.map(([f,n])=>`<a href="${f}.html" class="${f===active?'on':''}">${n}</a>`).join('')}</nav><p class="ad-who">${Admin.esc(profile.full_name||'')}</p></aside>`;
+    document.getElementById('so').onclick=Admin.signOut}
 };
