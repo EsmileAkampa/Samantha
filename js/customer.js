@@ -26,7 +26,12 @@ $('#services').onclick=e=>{const b=e.target.closest('.svc');if(b){Samantha.set('
 $('#therapists').innerHTML=Samantha.therapists.map(t=>`<button class="th" data-id="${t.id}"><div class="ph"><span class="badge ${t.free?'on':''}">${t.free?'Free today':'Booked today'}</span>${t.name[0]}${img(t.photo||'therapist'+t.id+'.jpg',t.name)}</div><div>${t.name}</div><small>${t.spec}</small></button>`).join('');
 $('#therapists').onclick=e=>{const b=e.target.closest('.th');if(b){Samantha.set('selected',{therapistId:+b.dataset.id});location.href='booking.html'}};
 $('#code').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('WELCOME15'):Promise.reject()).then(()=>toast('Code copied'),()=>toast('Code: WELCOME15'))};
-$('#status').textContent=h>=OPEN&&h<CLOSE?'Open now until 9 PM':'Closed, opens 10 AM';
+$('#status').textContent=Samantha.statusText();
+const bz=Samantha.biz||{},clean=t=>String(t||'').replace(/[<>&]/g,'');
+$('#visit').innerHTML=clean(bz.address||'12 Rosewood Lane, Your City')+'<br>'+Samantha.hoursText();
+document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+Samantha.WA));
+if(bz.phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+bz.phone.replace(/\s/g,''));
+document.querySelectorAll('a[href*="maps.google.com"]').forEach(a=>a.href=bz.maps||'https://maps.google.com/?q='+encodeURIComponent(bz.address||'Massage by Sonia Spa'));
 // fade sections in on scroll
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});rv.forEach(r=>io.observe(r))}else rv.forEach(r=>r.classList.add('in'));
