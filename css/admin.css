@@ -92,3 +92,25 @@ textarea.fi{resize:vertical}
 .offbox{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #e4ece9}.offbox h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:.6rem}
 .orow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem .8rem;margin-bottom:.4rem;border-radius:10px;background:#f4f8f6;font-size:.88rem}.orow small{display:block;color:#6b7d77}
 .offform{margin-top:.8rem}.offform .ad-out{margin-top:.3rem}
+/* ---- settings page ---- */
+.ad-main.narrow{max-width:44rem}.sp{margin-bottom:1rem}.sp h2{margin-bottom:.3rem}.sp>.muted{margin-bottom:1rem}.sp .hrow{align-items:center}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem 0;border-top:1px solid #e4ece9;flex-wrap:wrap}.hr:first-child{border-top:0}
+.hr .chk{margin:0;min-width:8rem}.hr .tt{display:flex;align-items:center;gap:.4rem}.hr .tt input{width:7.2rem}.hr.shut .tt{opacity:.3;pointer-events:none}
+.pr2{align-items:center;flex-wrap:wrap}.pr2>div:first-child{flex:1;min-width:10rem}.pr2 .tact{margin:0}
+b3392b;border-color:#f0c9c3;margin-left:auto}
+.ad-dlg.big{width:min(36rem,96%);max-height:94vh;overflow-y:auto}
+.three{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.5rem}
+.jrow{display:grid;grid-template-columns:1fr 4.5rem auto;gap:.4rem;margin-bottom:.4rem;align-items:center}
+.sm2{padding:.5rem .9rem;font-size:.8rem}.cvp{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:.5rem}
+.gth{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.6rem}.gth div{position:relative}.gth img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gth span{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:.2rem;background:linear-gradient(transparent,rgba(0,0,0,.6));border-radius:0 0 10px 10px}.gth span button{color:#fff;font-size:.9rem;padding:.1rem .4rem}.gth span button:disabled{opacity:.3}
+.chk{display:flex;align-items:center;gap:.6rem;font-size:.92rem;margin:.6rem 0}.chk input{width:1.1rem;height:1.1rem;accent-color:#1f8a78}
+textarea.fi{resize:vertical}
+@media(max-width:480px){.three{grid-template-columns:1fr 1fr}.three label:last-child{grid-column:1/-1}}
+/* ---- therapists page ---- */
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))}.ptph{aspect-ratio:4/5!important}
+.ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:3.2rem;color:#E3C58F}
+.svl{display:grid;gap:.1rem}.cvp.pp{aspect-ratio:1;width:9rem;border-radius:50%}
+.offbox{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #e4ece9}.offbox h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:.6rem}
+.orow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem .8rem;margin-bottom:.4rem;border-radius:10px;background:#f4f8f6;font-size:.88rem}.orow small{display:block;color:#6b7d77}
+.offform{margin-top:.8rem}.offform .ad-out{margin-top:.3rem}
