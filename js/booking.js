@@ -18,9 +18,10 @@ function free(t,k,m){const s=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),
   return !S.get('bookings',[]).some(b=>{if(b.id===rid)return false;const d=new Date(b.when);if(key(d)!==k)return false;const bs=d.getHours()*60+d.getMinutes(),be=bs+(S.services.find(x=>x.id===b.serviceId)||{mins:60}).mins;return m<be&&m+dur()>bs})}
 function ok(k,m){const n=new Date();if(k===key(n)&&m<n.getHours()*60+n.getMinutes()+60)return false;
   return st.th>0?free(st.th,k,m):S.therapists.some(t=>free(t.id,k,m))}
-const slotsOf=k=>{const a=[];for(let m=OPEN*60;m+dur()<=CLOSE*60;m+=STEP)a.push([m,ok(k,m)]);return a};
+const hoursOf=k=>{const t=S.hours[new Date(k+'T00:00').getDay()];return t.closed?null:t};
+const slotsOf=k=>{const a=[],t=hoursOf(k);if(!t)return a;for(let m=t.o;m+dur()<=t.c;m+=STEP)a.push([m,ok(k,m)]);return a};
 const valid=()=>[!!st.svc,st.th!==null,!!st.day&&st.time!==null,st.name.trim().length>1&&st.phone.replace(/\D/g,'').length>=7][st.step];
-const ctx=()=>{const s=svcO(),t=thO(st.th);let m='Hello Samantha, ';if(!s)return m+'I would like to make an enquiry.';m+="I'd like to book "+s.name;
+const ctx=()=>{const s=svcO(),t=thO(st.th);let m='Hello Sonia, ';if(!s)return m+'I would like to make an enquiry.';m+="I'd like to book "+s.name;
   if(t)m+=' with '+t.name;if(st.day&&st.time!==null)m+=' on '+dlabel(st.day)+' at '+fmt(st.time);return m+'. Could you help me?'};
 const TT=['Choose a treatment','Choose your therapist','Pick a day and time','Your details'];
 function chrome(){$('#stp').textContent='STEP '+(st.step+1)+' OF 4';$('#ttl').textContent=old?'Reschedule':'Book your visit';
@@ -35,7 +36,7 @@ function render(){const v=$('#view');let h=`<h2 class="view-h">${TT[st.step]}</h
     S.therapists.map(t=>`<button class="opt ${st.th===t.id?'on':''}" data-a="th" data-v="${t.id}"><span class="th2 round">${t.name[0]}${pic(t.photo||'therapist'+t.id+'.jpg',t.name)}</span><span class="ot"><b>${t.name}</b><small>${t.spec}</small></span></button>`).join('');
   if(st.step===2){if(!st.day){for(let i=0;i<14&&!st.day;i++){const d=new Date();d.setDate(d.getDate()+i);if(slotsOf(key(d)).some(x=>x[1]))st.day=key(d)}}
     let ds='';for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=key(d);ds+=`<button class="day ${st.day===k?'on':''}" data-a="day" data-v="${k}">${d.toLocaleDateString([], {weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString([], {month:'short'})}</button>`}
-    const sl=st.day?slotsOf(st.day):[];h+=`<div class="days">${ds}</div>`+(sl.some(x=>x[1])?'<div class="slots">'+sl.map(([m,a])=>`<button class="slot ${st.time===m?'on':''} ${a?'':'off'}" ${a?'':'disabled'} data-a="time" data-v="${m}">${fmt(m)}</button>`).join('')+'</div>':'<p class="none">Fully booked this day. Try another, or <a href="'+S.wa('Hello Samantha, are there any cancellations for '+(svcO()?svcO().name:'a treatment')+'?')+'" style="color:var(--jade)">ask us on WhatsApp</a>.</p>')}
+    const sl=st.day?slotsOf(st.day):[];h+=`<div class="days">${ds}</div>`+(sl.some(x=>x[1])?'<div class="slots">'+sl.map(([m,a])=>`<button class="slot ${st.time===m?'on':''} ${a?'':'off'}" ${a?'':'disabled'} data-a="time" data-v="${m}">${fmt(m)}</button>`).join('')+'</div>':'<p class="none">'+(hoursOf(st.day)?'Fully booked this day. Try another, or ':'We are closed on this day. Please choose another day, or ')+'<a href="'+S.wa('Hello Sonia, are there any cancellations for '+(svcO()?svcO().name:'a treatment')+'?')+'" style="color:var(--jade)">ask us on WhatsApp</a>.</p>')}
   if(st.step===3)h+=`<p class="sub">${dlabel(st.day)} at ${fmt(st.time)}</p><label class="f"><span>NAME</span><input id="name" autocomplete="name" value="${st.name}"></label><label class="f"><span>WHATSAPP OR PHONE</span><input id="phone" type="tel" autocomplete="tel" placeholder="+256 ..." value="${st.phone}"></label>
     <div class="f"><span>PRESSURE</span></div><div class="chips2">${['Light','Medium','Firm'].map(x=>`<button data-a="pr" data-v="${x}" class="${st.pr===x?'on':''}">${x}</button>`).join('')}</div>
     <label class="f"><span>ANYTHING WE SHOULD KNOW?</span><textarea id="notes" rows="2" placeholder="Injuries, allergies, preferences">${st.notes}</textarea></label>
@@ -60,10 +61,15 @@ async function confirm2(){const k=st.day,m=st.time,d=new Date(+k.slice(0,4),+k.s
   }catch(e){const c=(e&&e.message)||'';const key2=Object.keys(ERR).find(z=>c.includes(z));note(ERR[key2]||'We could not complete the booking. Please try again or message us on WhatsApp.');
     if(key2==='slot_taken'||key2==='outside_hours'){await loadBusy();st.time=null;st.step=2;render()}else chrome()}}
 function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.mins*6e4),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
-  const msg=`Hello Samantha, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
+  const msg=`Hello Sonia, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
   ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
   $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
   <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
+  $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
+loadBusy().then(render);
+});
+"noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
   $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Samantha Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
 loadBusy().then(render);
