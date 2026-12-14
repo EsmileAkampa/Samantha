@@ -1,6 +1,25 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin settings · Samantha</title><link rel="manifest" href="../../manifest.json"><meta name="theme-color" content="#14100F">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/admin.css"></head>
-<body><main class="page"><h1>Admin settings</h1><p>Coming soon</p></main>
-<script src="../../js/shared.js"></script><script src="../../js/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Settings · Massage by Sonia Spa</title><meta name="theme-color" content="#F1F6F4">
+<link rel="icon" href="../../assets/icons/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/admin.css">
+</head><body class="ad ad-hide">
+<div id="shell"></div>
+<main class="ad-main narrow">
+  <header class="ad-head"><p class="ad-eyebrow">MANAGE</p><h1>Settings</h1></header>
+  <section class="ad-panel sp"><h2>Business details</h2><p class="muted">Shown to customers on the home page, and used for the WhatsApp and call buttons.</p>
+    <label class="ad-f"><span>BUSINESS NAME</span><input id="b-name"></label>
+    <div class="two"><label class="ad-f"><span>PHONE (WITH +256)</span><input id="b-phone" type="tel" placeholder="+256 789 675 476"></label><label class="ad-f"><span>WHATSAPP NUMBER</span><input id="b-wa" type="tel" placeholder="256789675476"></label></div>
+    <label class="ad-f"><span>ADDRESS</span><input id="b-addr"></label>
+    <label class="ad-f"><span>GOOGLE MAPS LINK (OPTIONAL)</span><input id="b-maps" type="url" placeholder="https://maps.app.goo.gl/..."></label>
+    <div class="ad-msg" id="m-b"></div><button class="ad-btn sm" id="s-b">Save details</button></section>
+  <section class="ad-panel sp"><h2>Opening hours</h2><p class="muted">Customers can only book inside these times. Changes apply to the app and to the booking rules.</p>
+    <div id="hrs"></div><div class="ad-msg" id="m-h"></div><div class="dact"><button class="ad-btn sm" id="s-h">Save hours</button><button class="ad-out" id="copy" type="button">Copy Monday to all days</button></div></section>
+  <section class="ad-panel sp"><div class="hrow"><h2>Offer codes</h2><button class="ad-out" id="p-add">+ Add code</button></div><div id="promos"></div></section>
+</main>
+<dialog class="ad-dlg" id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/admin.js"></script><script src="../../js/adminsettings.js"></script>
+</body></html>
