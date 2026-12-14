@@ -32,7 +32,7 @@ Samantha.img=f=>/^(https?:|\/)/.test(f)?f:(f.startsWith('assets/')?'../../'+f:'.
 // Catalogue (treatments + therapists) comes from Supabase. Falls back to the last saved copy, then the built-in seed above.
 const mapS=s=>({id:s.id,name:s.name,mins:s.duration_mins,price:s.price_ugx,mood:s.mood||'',tag:s.tag||'',desc:s.description||'',inc:s.includes||[],best:s.best_for||[],
   flow:(s.journey||[]).map(j=>[j.step,j.mins]),img:s.image_url||'',imgs:(s.service_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(x=>x.url)});
-const mapT=t=>({id:t.id,name:t.name,spec:t.specialty||'',free:true,photo:t.photo_url||''});
+const mapT=t=>({id:t.id,name:t.name,spec:t.specialty||'',free:true,photo:t.photo_url||'',sv:(t.therapist_services||[]).map(x=>x.service_id)});
 // Bookings: Supabase is the source of truth. We copy the guest's own bookings into local storage so every page can read them quickly.
 Samantha.syncBookings=async()=>{try{if(typeof sb==='undefined')return;await ensureSession();
   const {data,error}=await sb.from('bookings').select('*').in('status',['pending','confirmed','completed']).order('starts_at');if(error)throw error;
@@ -45,10 +45,17 @@ Samantha.statusText=()=>{const n=new Date(),H=Samantha.hours,t=H[n.getDay()],m=n
   for(let i=0;i<8;i++){const d=new Date(n.getTime()+i*864e5),x=H[d.getDay()];if(x.closed||(i===0&&m>=x.c))continue;return 'Closed, opens '+(i===0?'':i===1?'tomorrow ':d.toLocaleDateString([], {weekday:'short'})+' ')+mm(x.o)}return 'Closed'};
 Samantha.hoursText=()=>{const H=Samantha.hours,N=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],O=[1,2,3,4,5,6,0],k=d=>H[d].closed?'Closed':mm(H[d].o)+' to '+mm(H[d].c),out=[];let i=0;
   while(i<7){let j=i;while(j+1<7&&k(O[j+1])===k(O[i]))j++;out.push((i===j?N[O[i]]:N[O[i]]+' to '+N[O[j]])+': '+k(O[i]));i=j+1}return out.length===1?'Daily, '+k(1):out.join('<br>')};
+// Today's availability per therapist (from real bookings and days off): { therapistId: 'Free today' | 'Booked today' | 'Closed today' } or null if unknown.
+Samantha.todayStates=async()=>{try{const n=new Date(),a=new Date(n);a.setHours(0,0,0,0);
+  const r=await sb.rpc('get_busy_slots',{p_from:a.toISOString(),p_to:new Date(a.getTime()+864e5).toISOString()});if(r.error)throw r.error;
+  const busy=r.data.map(x=>({t:x.therapist_id,s:+new Date(x.starts_at),e:+new Date(x.ends_at)})),H=Samantha.hours[n.getDay()],cur=n.getHours()*60+n.getMinutes(),md=Math.min(60,...Samantha.services.map(s=>s.mins)),out={};
+  Samantha.therapists.forEach(t=>{if(H.closed||cur>=H.c){out[t.id]='Closed today';return}
+    let free=false;for(let m=Math.max(H.o,Math.ceil((cur+30)/30)*30);m+md<=H.c&&!free;m+=30){const s=a.getTime()+m*6e4,e=s+md*6e4;if(!busy.some(x=>x.t===t.id&&x.s<e&&x.e>s))free=true}
+    out[t.id]=free?'Free today':'Booked today'});return out}catch(e){return null}};
 Samantha.ready=(async()=>{
   const sp=Samantha.syncBookings();
   const fetchAll=(async()=>{if(typeof sb==='undefined')throw 0;
-    const [sv,th,hr,bz]=await Promise.all([sb.from('services').select('*,service_images(url,sort_order)').eq('is_active',true).order('sort_order'),sb.from('therapists').select('*').eq('is_active',true).order('sort_order'),sb.from('business_hours').select('*'),sb.from('settings').select('value').eq('key','business').maybeSingle()]);
+    const [sv,th,hr,bz]=await Promise.all([sb.from('services').select('*,service_images(url,sort_order)').eq('is_active',true).order('sort_order'),sb.from('therapists').select('*,therapist_services(service_id)').eq('is_active',true).order('sort_order'),sb.from('business_hours').select('*'),sb.from('settings').select('value').eq('key','business').maybeSingle()]);
     if(sv.error||th.error||!sv.data.length)throw 0;const d={services:sv.data.map(mapS),therapists:th.data.map(mapT),hours:hr.error?null:hr.data,biz:bz.error||!bz.data?null:bz.data.value};Samantha.set('cat',d);return d})();
   fetchAll.catch(()=>{});
   const c=Samantha.get('cat',null);let d=null;
