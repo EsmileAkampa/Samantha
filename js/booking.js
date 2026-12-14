@@ -16,8 +16,9 @@ async function loadBusy(){try{const a=new Date();a.setHours(0,0,0,0);const r=awa
 function free(t,k,m){const s=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),Math.floor(m/60),m%60).getTime(),e=s+dur()*6e4;
   if(busy.some(x=>x.t===t&&x.s<e&&x.e>s&&!(old&&x.t===old.therapistId&&x.s===new Date(old.when).getTime())))return false;
   return !S.get('bookings',[]).some(b=>{if(b.id===rid)return false;const d=new Date(b.when);if(key(d)!==k)return false;const bs=d.getHours()*60+d.getMinutes(),be=bs+(S.services.find(x=>x.id===b.serviceId)||{mins:60}).mins;return m<be&&m+dur()>bs})}
+const can=(t,v=st.svc)=>!v||!t||!t.sv||t.sv.includes(v);
 function ok(k,m){const n=new Date();if(k===key(n)&&m<n.getHours()*60+n.getMinutes()+60)return false;
-  return st.th>0?free(st.th,k,m):S.therapists.some(t=>free(t.id,k,m))}
+  return st.th>0?free(st.th,k,m):S.therapists.some(t=>can(t)&&free(t.id,k,m))}
 const hoursOf=k=>{const t=S.hours[new Date(k+'T00:00').getDay()];return t.closed?null:t};
 const slotsOf=k=>{const a=[],t=hoursOf(k);if(!t)return a;for(let m=t.o;m+dur()<=t.c;m+=STEP)a.push([m,ok(k,m)]);return a};
 const valid=()=>[!!st.svc,st.th!==null,!!st.day&&st.time!==null,st.name.trim().length>1&&st.phone.replace(/\D/g,'').length>=7][st.step];
@@ -33,7 +34,7 @@ function sum(){const s=svcO();if(!s||!$('#sum'))return;$('#sum').innerHTML=`<div
 function render(){const v=$('#view');let h=`<h2 class="view-h">${TT[st.step]}</h2>`;
   if(st.step===0)h+='<p class="sub">Each one is a quiet hour well spent.</p>'+S.services.map(s=>`<button class="opt ${st.svc===s.id?'on':''}" data-a="svc" data-v="${s.id}"><span class="th2">${pic(s.img||'service'+s.id+'.jpg',s.name)}</span><span class="ot"><b>${s.name}</b><small>${s.tag}</small></span><span class="pr">${money(s.price)}<small>${s.mins} min</small></span></button>`).join('');
   if(st.step===1)h+='<p class="sub">Choose someone, or let us match you.</p><button class="opt '+(st.th===0?'on':'')+'" data-a="th" data-v="0"><span class="th2 round any">&#10022;</span><span class="ot"><b>First available</b><small>More times to choose from</small></span></button>'+
-    S.therapists.map(t=>`<button class="opt ${st.th===t.id?'on':''}" data-a="th" data-v="${t.id}"><span class="th2 round">${t.name[0]}${pic(t.photo||'therapist'+t.id+'.jpg',t.name)}</span><span class="ot"><b>${t.name}</b><small>${t.spec}</small></span></button>`).join('');
+    S.therapists.filter(t=>can(t)).map(t=>`<button class="opt ${st.th===t.id?'on':''}" data-a="th" data-v="${t.id}"><span class="th2 round">${t.name[0]}${pic(t.photo||'therapist'+t.id+'.jpg',t.name)}</span><span class="ot"><b>${t.name}</b><small>${t.spec}</small></span></button>`).join('');
   if(st.step===2){if(!st.day){for(let i=0;i<14&&!st.day;i++){const d=new Date();d.setDate(d.getDate()+i);if(slotsOf(key(d)).some(x=>x[1]))st.day=key(d)}}
     let ds='';for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=key(d);ds+=`<button class="day ${st.day===k?'on':''}" data-a="day" data-v="${k}">${d.toLocaleDateString([], {weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString([], {month:'short'})}</button>`}
     const sl=st.day?slotsOf(st.day):[];h+=`<div class="days">${ds}</div>`+(sl.some(x=>x[1])?'<div class="slots">'+sl.map(([m,a])=>`<button class="slot ${st.time===m?'on':''} ${a?'':'off'}" ${a?'':'disabled'} data-a="time" data-v="${m}">${fmt(m)}</button>`).join('')+'</div>':'<p class="none">'+(hoursOf(st.day)?'Fully booked this day. Try another, or ':'We are closed on this day. Please choose another day, or ')+'<a href="'+S.wa('Hello Sonia, are there any cancellations for '+(svcO()?svcO().name:'a treatment')+'?')+'" style="color:var(--jade)">ask us on WhatsApp</a>.</p>')}
@@ -43,12 +44,12 @@ function render(){const v=$('#view');let h=`<h2 class="view-h">${TT[st.step]}</h
     <label class="f"><span>OFFER CODE</span><input id="promo" placeholder="WELCOME15" value="${st.promo}"></label><div class="sum" id="sum"></div>`;
   v.innerHTML=h;sum();chrome();const on=v.querySelector('.day.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
 $('#view').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,x=b.dataset.v;
-  if(a==='svc'){st.svc=+x;st.time=null}if(a==='th'){st.th=+x;st.time=null}if(a==='day'){st.day=x;st.time=null}if(a==='time')st.time=+x;if(a==='pr')st.pr=x;
+  if(a==='svc'){st.svc=+x;st.time=null;if(st.th>0&&thO(st.th)&&!can(thO(st.th)))st.th=null}if(a==='th'){st.th=+x;st.time=null}if(a==='day'){st.day=x;st.time=null}if(a==='time')st.time=+x;if(a==='pr')st.pr=x;
   if(a==='svc'||a==='th'){render();setTimeout(()=>{if(valid()){st.step++;render()}},350)}else render()};
 $('#view').oninput=e=>{const m={name:'name',phone:'phone',notes:'notes',promo:'promo'}[e.target.id];if(m){st[m]=e.target.value;sum();chrome()}};
 $('#back').onclick=()=>st.step>(old?2:0)?(st.step--,render()):history.length>1?history.back():location.href='home.html';
 $('#go').onclick=()=>{if(!valid())return;if(st.step<(old?2:3)){st.step++;render();scrollTo(0,0);return}confirm2()};
-const ERR={slot_taken:'Sorry, that time was just taken. Please choose another.',outside_hours:'That time is outside our opening hours.',in_the_past:'That time has already passed.',service_unavailable:'That treatment is not available right now.',cannot_reschedule:'This booking can no longer be changed.'};
+const ERR={slot_taken:'Sorry, that time was just taken. Please choose another.',outside_hours:'That time is outside our opening hours.',in_the_past:'That time has already passed.',service_unavailable:'That treatment is not available right now.',therapist_unavailable:'That therapist does not offer this treatment. Please choose another.',cannot_reschedule:'This booking can no longer be changed.'};
 function note(m){let t=$('#toast');if(!t){document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');t=$('#toast')}t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3800)}
 async function confirm2(){const k=st.day,m=st.time,d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),Math.floor(m/60),m%60),go=$('#go');
   go.disabled=true;go.textContent='Confirming...';
@@ -64,6 +65,12 @@ function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.
   const msg=`Hello Sonia, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
   ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
   $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
+  <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
+  $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
+loadBusy().then(render);
+});
+."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
   <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
   $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
