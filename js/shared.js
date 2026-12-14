@@ -37,15 +37,23 @@ const mapT=t=>({id:t.id,name:t.name,spec:t.specialty||'',free:true,photo:t.photo
 Samantha.syncBookings=async()=>{try{if(typeof sb==='undefined')return;await ensureSession();
   const {data,error}=await sb.from('bookings').select('*').in('status',['pending','confirmed','completed']).order('starts_at');if(error)throw error;
   Samantha.set('bookings',data.map(b=>({id:b.id,ref:b.ref,serviceId:b.service_id,therapistId:b.therapist_id,when:b.starts_at,name:b.customer_name,phone:b.customer_phone,pressure:b.pressure,notes:b.notes,promo:b.promo_code||'',total:b.total_ugx,status:b.status})))}catch(e){}};
+// Opening hours (minutes since midnight, indexed by weekday 0=Sunday) and business details, editable in the admin Settings page.
+const toMin=t=>{const p=(t||'0:0').split(':');return +p[0]*60+ +p[1]},mm=m=>{const h=Math.floor(m/60),x=m%60;return (h%12||12)+(x?':'+String(x).padStart(2,'0'):'')+(h>=12?' PM':' AM')};
+Samantha.mkHours=rows=>{const h=Array.from({length:7},()=>({o:600,c:1260,closed:false}));(rows||[]).forEach(r=>{h[r.day_of_week]={o:toMin(r.open_time),c:toMin(r.close_time),closed:!!r.is_closed}});return h};
+Samantha.hours=Samantha.mkHours();Samantha.biz={};Samantha.fmtMin=mm;
+Samantha.statusText=()=>{const n=new Date(),H=Samantha.hours,t=H[n.getDay()],m=n.getHours()*60+n.getMinutes();if(!t.closed&&m>=t.o&&m<t.c)return 'Open now until '+mm(t.c);
+  for(let i=0;i<8;i++){const d=new Date(n.getTime()+i*864e5),x=H[d.getDay()];if(x.closed||(i===0&&m>=x.c))continue;return 'Closed, opens '+(i===0?'':i===1?'tomorrow ':d.toLocaleDateString([], {weekday:'short'})+' ')+mm(x.o)}return 'Closed'};
+Samantha.hoursText=()=>{const H=Samantha.hours,N=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],O=[1,2,3,4,5,6,0],k=d=>H[d].closed?'Closed':mm(H[d].o)+' to '+mm(H[d].c),out=[];let i=0;
+  while(i<7){let j=i;while(j+1<7&&k(O[j+1])===k(O[i]))j++;out.push((i===j?N[O[i]]:N[O[i]]+' to '+N[O[j]])+': '+k(O[i]));i=j+1}return out.length===1?'Daily, '+k(1):out.join('<br>')};
 Samantha.ready=(async()=>{
   const sp=Samantha.syncBookings();
   const fetchAll=(async()=>{if(typeof sb==='undefined')throw 0;
-    const [sv,th]=await Promise.all([sb.from('services').select('*,service_images(url,sort_order)').eq('is_active',true).order('sort_order'),sb.from('therapists').select('*').eq('is_active',true).order('sort_order')]);
-    if(sv.error||th.error||!sv.data.length)throw 0;const d={services:sv.data.map(mapS),therapists:th.data.map(mapT)};Samantha.set('cat',d);return d})();
+    const [sv,th,hr,bz]=await Promise.all([sb.from('services').select('*,service_images(url,sort_order)').eq('is_active',true).order('sort_order'),sb.from('therapists').select('*').eq('is_active',true).order('sort_order'),sb.from('business_hours').select('*'),sb.from('settings').select('value').eq('key','business').maybeSingle()]);
+    if(sv.error||th.error||!sv.data.length)throw 0;const d={services:sv.data.map(mapS),therapists:th.data.map(mapT),hours:hr.error?null:hr.data,biz:bz.error||!bz.data?null:bz.data.value};Samantha.set('cat',d);return d})();
   fetchAll.catch(()=>{});
   const c=Samantha.get('cat',null);let d=null;
   try{d=await Promise.race([fetchAll,new Promise((_,r)=>setTimeout(r,c?1200:4000))])}catch(e){d=c}
-  if(d){Samantha.services=d.services;Samantha.therapists=d.therapists}
+  if(d){Samantha.services=d.services;Samantha.therapists=d.therapists;Samantha.hours=Samantha.mkHours(d.hours);Samantha.biz=d.biz||{};if(Samantha.biz.whatsapp)Samantha.WA=String(Samantha.biz.whatsapp).replace(/\D/g,'')}
   await Promise.race([sp,new Promise(r=>setTimeout(r,3500))]);
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
