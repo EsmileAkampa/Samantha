@@ -77,6 +77,16 @@ show();loadBusy().then(()=>{if(st.step===2)show()});
   ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
   $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
   <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
+  $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@sonia\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='sonia-booking.ics';a.click()}}
+const show=()=>{try{render()}catch(e){const v=$('#view');v.innerHTML='<p class="none"></p>';v.firstChild.textContent='Something went wrong ('+(e&&e.message||e)+'). Please reload, or message us on WhatsApp.'}};
+show();loadBusy().then(()=>{if(st.step===2)show()});
+});
+=thO(b.therapistId),e=new Date(d.getTime()+s.mins*6e4),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+  const msg=`Hello Sonia, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
+  ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
+  $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
+  <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
   $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@samantha\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='samantha-booking.ics';a.click()}}
 const show=()=>{try{render()}catch(e){const v=$('#view');v.innerHTML='<p class="none"></p>';v.firstChild.textContent='Something went wrong ('+(e&&e.message||e)+'). Please reload, or message us on WhatsApp.'}};
