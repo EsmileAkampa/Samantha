@@ -29,7 +29,7 @@ const TT=['Choose a treatment','Choose your therapist','Pick a day and time','Yo
 function chrome(){$('#stp').textContent='STEP '+(st.step+1)+' OF 4';$('#ttl').textContent=old?'Reschedule':'Book your visit';
   document.querySelectorAll('.prog i').forEach((i,n)=>i.classList.toggle('on',n<=st.step));
   $('#go').textContent=(old?st.step===2:st.step===3)?(old?'Confirm change':'Confirm booking'):'Continue';$('#go').disabled=!valid();
-  $('#bs').textContent=svcO()?svcO().name+' · '+dur()+' min':'Nothing selected yet';$('#bt').textContent=svcO()?money(total()):'';$('#wa').href=S.wa(ctx())}
+  $('#bs').textContent=svcO()?svcO().name+' \u00b7 '+dur()+' min':'Nothing selected yet';$('#bt').textContent=svcO()?money(total()):'';$('#wa').href=S.wa(ctx())}
 function sum(){const s=svcO();if(!s||!$('#sum'))return;$('#sum').innerHTML=`<div><span>${s.name}</span><span>${money(s.price)}</span></div><div><span>${dlabel(st.day)}, ${fmt(st.time)}</span><span>${s.mins} min</span></div>`+
   (disc()?`<div><span>Welcome offer</span><span>-${money(s.price*disc())}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${money(total())}</span></div>`}
 function render(){const v=$('#view');let h=`<h2 class="view-h">${TT[st.step]}</h2>`;
@@ -63,6 +63,17 @@ async function confirm2(){const k=st.day,m=st.time,d=new Date(+k.slice(0,4),+k.s
   }catch(e){const c=(e&&e.message)||'';const key2=Object.keys(ERR).find(z=>c.includes(z));note(ERR[key2]||'We could not complete the booking. Please try again or message us on WhatsApp.');
     if(key2==='slot_taken'||key2==='outside_hours'){await loadBusy();st.time=null;st.step=2;render()}else chrome()}}
 function done(b,d){const s=svcO(),t=thO(b.therapistId),e=new Date(d.getTime()+s.mins*6e4),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+  const msg=`Hello Sonia, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
+  ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
+  $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
+  <div class="row"><a class="solid" target="_blank" rel="noopener" href="${S.wa(msg)}">Confirm on WhatsApp</a><button class="ghost" id="ics">Add to calendar</button><a class="ghost" href="home.html">Back to home</a></div></div>`;scrollTo(0,0);
+  $('#ics').onclick=()=>{const c=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${b.ref}@sonia\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s.name} at Massage by Sonia Spa\r\nLOCATION:12 Rosewood Lane\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='sonia-booking.ics';a.click()}}
+const show=()=>{try{render()}catch(e){const v=$('#view');v.innerHTML='<p class="none"></p>';v.firstChild.textContent='Something went wrong ('+(e&&e.message||e)+'). Please reload, or message us on WhatsApp.'}};
+show();loadBusy().then(()=>{if(st.step===2)show()});
+});
+// end of booking.js
+=thO(b.therapistId),e=new Date(d.getTime()+s.mins*6e4),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
   const msg=`Hello Sonia, my booking ${b.ref} is set: ${s.name} with ${t.name}, ${dlabel(key(d))} at ${fmt(d.getHours()*60+d.getMinutes())}. Name: ${b.name}.`;
   ['#bar','#prog','.bk-top','#wa'].forEach(x=>$(x).style.display='none');
   $('#view').innerHTML=`<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 61l15 15 29-31"/></svg><h2>${old?'Rescheduled.':"You're booked."}</h2><p>${s.name} with ${t.name}<br>${dlabel(key(d))}, ${fmt(d.getHours()*60+d.getMinutes())}</p><p class="ref">${b.ref}</p>
