@@ -3,9 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Massage by Sonia Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json"><link rel="icon" href="../../assets/icons/icon.png"><link rel="apple-touch-icon" href="../../assets/icons/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css">
+<link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/loading.css">
+<!-- Once you know the hero file name, set HERO_FILE below and add: <link rel="preload" as="image" href="../../assets/images/YOURFILE.webp" fetchpriority="high"> -->
 </head><body class="app">
 <header class="hero">
+  <img class="hero-img" id="heroImg" alt="" fetchpriority="high" decoding="async">
+  <script>
+  /* The hero starts downloading now, without waiting for the catalogue. Set HERO_FILE to the exact file name (for example 'samantha-spa.webp') to skip the name search. */
+  (function(){var D='../../assets/images/',HERO_FILE=null,img=document.getElementById('heroImg');
+    img.onload=function(){img.classList.add('in')};
+    function use(u){try{localStorage.setItem('sam_hero',u)}catch(e){}img.src=u}
+    function scan(){img.onerror=null;var n=['samantha-spa','Samantha-spa','Samantha spa','samantha_spa','Samantha_spa','samantha spa','samanthaspa'],e=['webp','jpg','jpeg','png'],won=false;
+      n.forEach(function(a){e.forEach(function(b){var u=D+encodeURI(a)+'.'+b,m=new Image();m.onload=function(){if(!won){won=true;use(u)}};m.src=u})})}
+    var saved=null;try{saved=localStorage.getItem('sam_hero')}catch(e){}
+    if(HERO_FILE||saved){img.onerror=scan;img.src=HERO_FILE?D+HERO_FILE:saved}else scan();
+  })();
+  </script>
   <div class="top">
     <div class="id"><img class="logo" src="../../assets/icons/icon.png" alt="Massage by Sonia Spa" onerror="this.remove()"><p class="hello" id="hello"></p></div>
     <button class="breathe-btn" id="breatheBtn" aria-label="One minute of calm"><span></span></button>
@@ -20,10 +33,10 @@
 </header>
 
 <main class="wrap">
-  <section id="next" class="rv" aria-live="polite"></section>
+  <section id="next" class="rv" aria-live="polite"><div class="sk-card"><i class="sk ln-sk w40"></i><i class="sk ln-sk big"></i><i class="sk ln-sk"></i></div></section>
   <section id="treatments" class="rv">
     <div class="sec-head"><h2>Treatments</h2><a href="services.html">See all</a></div>
-    <div class="rail" id="services"></div>
+    <div class="rail" id="services"><i class="sk svc-sk"></i><i class="sk svc-sk"></i><i class="sk svc-sk"></i></div>
   </section>
   <section class="offer rv">
     <h2>Your first visit, on us.</h2>
@@ -32,11 +45,11 @@
   </section>
   <section class="rv">
     <div class="sec-head"><h2>Our therapists</h2><a href="therapists.html">Meet all</a></div>
-    <div class="rail" id="therapists"></div>
+    <div class="rail" id="therapists"><div class="th-sk"><i class="sk ph-sk"></i><i class="sk ln-sk"></i></div><div class="th-sk"><i class="sk ph-sk"></i><i class="sk ln-sk"></i></div><div class="th-sk"><i class="sk ph-sk"></i><i class="sk ln-sk"></i></div></div>
   </section>
   <section class="visit rv">
     <h2>Visit us</h2>
-    <p id="visit">12 Rosewood Lane, Your City<br>Daily, 10:00 AM to 9:00 PM</p>
+    <p id="visit">Mbarara city<br>Daily, 10:00 AM to 9:00 PM</p>
     <div class="row"><a class="ghost" href="tel:+10000000000">Call</a><a class="ghost" href="https://maps.google.com/?q=Massage+by+Sonia+Spa" target="_blank" rel="noopener">Directions</a><a class="ghost" href="https://wa.me/256789675476?text=Hello%20Sonia%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp</a></div>
   </section>
   <a class="replay" href="../../index.html?replay=1">Replay introduction</a>
@@ -52,3 +65,4 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/shared.js"></script><script src="../../js/customer.js"></script>
 </body></html>
+      
