@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "io.github.esmileakampa.twa",
-    "sha256_cert_fingerprints": ["9B:21:35:3D:E4:F9:81:93:B2:9D:7C:38:46:CB:44:64:FF:59:6C:1C:33:84:D1:DF:7F:C6:25:E2:AA:6A:CC:7E"]
+    "sha256_cert_fingerprints": [
+      "0B:77:1A:47:98:D7:89:97:01:A4:F6:F6:AF:40:66:0F:76:78:84:FD:35:C9:35:39:D7:D8:4E:DB:36:B0:1A:AE",
+      "9B:21:35:3D:E4:F9:81:93:B2:9D:7C:38:46:CB:44:64:FF:59:6C:1C:33:84:D1:DF:7F:C6:25:E2:AA:6A:CC:7E"
+    ]
   }
 }]
