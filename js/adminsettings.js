@@ -4,7 +4,7 @@ let H={},P=[],biz={},editing=null;
 const t5=t=>(t||'').slice(0,5);
 async function load(){
   const [h,b,p]=await Promise.all([sb.from('business_hours').select('*'),sb.from('settings').select('value').eq('key','business').maybeSingle(),sb.from('promo_codes').select('*').order('code')]);
-  H={};(h.data||[]).forEach(r=>H[r.day_of_week]=r);P=p.data||[];biz=(b.data&&b.data.value)||{};fill()}
+  loadReq();H={};(h.data||[]).forEach(r=>H[r.day_of_week]=r);P=p.data||[];biz=(b.data&&b.data.value)||{};fill()}
 function fill(){
   $('#b-name').value=biz.name||'';$('#b-phone').value=biz.phone||'';$('#b-wa').value=biz.whatsapp||'';$('#b-addr').value=biz.address||'';$('#b-maps').value=biz.maps||'';
   $('#hrs').innerHTML=DAYS.map(([d,n])=>{const r=H[d]||{open_time:'10:00',close_time:'21:00',is_closed:false};
@@ -26,6 +26,16 @@ $('#s-h').onclick=async()=>{const m=$('#m-h'),rows=[];
     if(open&&(!o||!c||c<=o))return m.textContent='Closing time must be after opening time ('+r.querySelector('b').textContent+').';
     rows.push({day_of_week:+r.dataset.d,open_time:o||'10:00',close_time:c||'21:00',is_closed:!open})}
   const x=await sb.from('business_hours').upsert(rows);m.className='ad-msg'+(x.error?'':' ok');m.textContent=x.error?'Could not save the hours.':'Saved. Customers see the new hours straight away.';if(!x.error)Admin.toast('Hours saved')};
+// ---- deletion requests
+let R=[];
+async function loadReq(){const r=await sb.from('deletion_requests').select('*').order('created_at',{ascending:false}).limit(50);R=r.data||[];drawReq()}
+function drawReq(){$('#reqs').innerHTML=R.map(q=>`<div class="orow pr2" data-id="${q.id}"><div><b>${esc(q.name||'No name')}</b><small>${esc(q.email||'')}${q.email&&q.phone?' · ':''}${esc(q.phone||'')}</small><small>${new Date(q.created_at).toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'})}${q.note?' · '+esc(q.note):''}</small></div>
+  <span class="chip ${q.status==='pending'?'s-pending':q.status==='done'?'s-confirmed':'s-completed'}">${q.status==='pending'?'Waiting':q.status==='done'?'Done':'Rejected'}</span>
+  ${q.status==='pending'?'<div class="tact"><button data-q="erase">Delete data</button><button data-q="done">Mark done</button><button data-q="rej">Reject</button></div>':''}</div>`).join('')||'<p class="muted">No requests.</p>'}
+$('#reqs').onclick=async e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=R.find(x=>x.id==b.closest('.pr2').dataset.id),a=b.dataset.q;
+  if(a==='erase'){if(!confirm('Delete the data for '+(q.name||q.email||q.phone)+'? This cannot be undone.'))return;
+    const r=await sb.rpc('admin_erase_by_contact',{p_email:q.email||'',p_phone:q.phone||''});if(r.error)return Admin.toast('Could not delete. Is account-deletion.sql installed?');Admin.toast('Data deleted')}
+  await sb.from('deletion_requests').update({status:a==='rej'?'rejected':'done',handled_at:new Date().toISOString()}).eq('id',q.id);loadReq()};
 // ---- offer codes
 const promoForm=p=>{editing=p;$('#dlg').innerHTML=`<div class="dh2"><div><p class="ad-eyebrow">${p?'EDIT':'NEW'}</p><h2>${p?'Edit offer code':'New offer code'}</h2></div><button class="x" data-x>&times;</button></div>
   <label class="ad-f"><span>CODE</span><input id="p-code" value="${p?esc(p.code):''}" ${p?'disabled':''} placeholder="WELCOME15" style="text-transform:uppercase"></label>
