@@ -30,10 +30,10 @@ const check=k=>{const x=v(k);
 const nice=m=>/invalid login/i.test(m)?'Email or password is incorrect.':/already|registered|exists/i.test(m)?'EXISTS':/not confirmed/i.test(m)?'Please confirm your email first. Check your inbox for the link.':/different from/i.test(m)?'Choose a password you haven’t used before.':/signups? (not allowed|disabled)/i.test(m)?'Sign-ups are paused right now. Please try again later.':/at least|weak/i.test(m)?'Please use a password of at least 6 characters.':/rate|too many/i.test(m)?'Too many attempts. Please wait a moment.':/network|fetch/i.test(m)?'No connection. Please try again.':m;
 // Loading state: disabled button with spinner, so a second tap can never send twice.
 function load(on){const go=$('#go');go.disabled=on;go.classList.toggle('busy',on);go.textContent=on?'Please wait…':COPY[mode][2];$('#f').setAttribute('aria-busy',on);$('#guest').disabled=on}
-async function afterAuth(){try{const u=(await sb.auth.getUser()).data.user,{data:p}=await sb.from('profiles').select('*').eq('id',u.id).single();
-  if(p){S.set('fullname',p.full_name||'');S.set('name',(p.full_name||'').split(' ')[0]);S.set('phone',p.phone||'');S.set('email',u.email||'');
+async function afterAuth(){let staff=false;try{const u=(await sb.auth.getUser()).data.user,{data:p}=await sb.from('profiles').select('*').eq('id',u.id).single();
+  if(p){staff=['admin','staff'].includes(p.role);S.set('role',staff?p.role:'');S.set('fullname',p.full_name||'');S.set('name',(p.full_name||'').split(' ')[0]);S.set('phone',p.phone||'');S.set('email',u.email||'');
     S.set('prefs',{pressure:p.pressure_pref||'Medium',therapist:p.preferred_therapist_id||0,notes:p.health_notes||''});S.set('settings',{remind:p.notify_reminders,offers:p.notify_offers})}}catch(e){}
-  await S.syncBookings();S.set('hasacct',1);location.replace('home.html')}
+  await S.syncBookings();S.set('hasacct',1);location.replace(staff?'../admin/dashboard.html':'home.html')}
 $('#f').onsubmit=async e=>{e.preventDefault();if(busy)return;msg('');
   let first=null;SETS[mode].forEach(k=>{const t=check(k);fe(k,t);if(t&&!first)first=k});
   if(first)return $('#i-'+first).focus();
@@ -66,6 +66,6 @@ const vv=window.visualViewport;if(vv){const kb=()=>root.style.setProperty('--kb'
   try{sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){view('reset');show()}});
     const s=(await sb.auth.getSession()).data.session;
     if(!/type=recovery/.test(location.hash)){
-      if(s&&!s.user.is_anonymous)return location.replace('home.html');
+      if(s&&!s.user.is_anonymous)return afterAuth();
       if(qs.get('guest')==='1')return guest()}}catch(e){}
   show()})();
