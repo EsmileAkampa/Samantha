@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Delete your account · Massage by Sonia Spa</title><meta name="description" content="How to request deletion of your Massage by Sonia Spa account and data.">
+<meta name="theme-color" content="#06100F"><link rel="icon" href="assets/icons/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+body{background:radial-gradient(70% 30% at 90% 0,rgba(var(--jade-rgb),.2),transparent 70%),var(--ink);line-height:1.65;font-weight:400}
+main{max-width:40rem;margin:auto;padding:1.6rem 1.2rem 4rem}
+h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(2rem,8vw,2.8rem);line-height:1.1;margin:.4rem 0 .6rem}h2{font-size:1.6rem;margin:2.2rem 0 .8rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--gold);letter-spacing:.2em;font-size:.78rem}.brand img{height:2.4rem;width:auto}
+p,li{color:rgba(var(--pearl-rgb),.85)}a{color:var(--jade)}
+ol.steps{list-style:none;counter-reset:s;padding:0}ol.steps>li{counter-increment:s;position:relative;padding:1rem 1rem 1rem 3.4rem;margin-bottom:.7rem;border:1px solid rgba(var(--gold-rgb),.28);border-radius:16px;background:rgba(var(--pearl-rgb),.04)}
+ol.steps>li::before{content:counter(s);position:absolute;left:1rem;top:.9rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--btn);color:var(--ink);display:grid;place-items:center;font-weight:500;font-size:.9rem}
+.box{border:1px solid rgba(var(--gold-rgb),.3);border-radius:18px;padding:1.2rem;background:rgba(var(--pearl-rgb),.04);margin:.8rem 0}
+.box.warn{border-color:rgba(227,161,150,.5)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.7rem .6rem;border-top:1px solid rgba(var(--pearl-rgb),.12);vertical-align:top}th{color:var(--gold);font-weight:500;font-size:.78rem;letter-spacing:.1em}
+label{display:block;margin-bottom:.8rem;font-size:.78rem;letter-spacing:.1em;color:var(--gold)}
+input,textarea{width:100%;margin-top:.3rem;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(var(--pearl-rgb),.25);background:rgba(var(--pearl-rgb),.06);color:var(--pearl);font:inherit;font-size:1rem}
+input:focus,textarea:focus{outline:0;border-color:var(--jade)}
+.btn{display:inline-block;padding:.95rem 1.6rem;border-radius:100px;background:var(--btn);color:var(--ink);font-weight:500;letter-spacing:.05em;text-decoration:none;font-size:.95rem}.btn.danger{background:#c9776b;color:#fff}.btn:disabled{opacity:.4}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold)}
+.msg{min-height:1.3rem;margin:.5rem 0;font-size:.92rem;color:#e3a196}.msg.ok{color:var(--jade)}
+.hp{position:absolute;left:-9999px}
+</style></head><body>
+<main>
+  <div class="brand"><img src="assets/icons/icon.png" alt="" onerror="this.remove()"><span>MASSAGE BY SONIA SPA</span></div>
+  <h1>Delete your account and data</h1>
+  <p>This page explains how to ask <b>Massage by Sonia Spa</b> (the app on Google Play) to delete your account and the personal data linked to it.</p>
+
+  <div class="box warn" id="now" hidden><h2 style="margin-top:0">You are signed in</h2>
+    <p id="nowtxt">You can delete your account right now. This cannot be undone.</p>
+    <label>TYPE DELETE TO CONFIRM<input id="conf" autocomplete="off" autocapitalize="characters"></label>
+    <div class="msg" id="nowmsg" role="alert"></div><button class="btn danger" id="nowbtn" disabled>Delete my account now</button></div>
+
+  <h2>How to request deletion</h2>
+  <ol class="steps">
+    <li><b>In the app (fastest):</b> open <b>Profile</b>, scroll to the bottom and tap <b>Delete my account</b>. Type DELETE to confirm. It is done immediately.</li>
+    <li><b>Cannot use the app?</b> Fill in the request form below with your name and the email or phone number you used. We delete your data within <b>14 days</b> and confirm to you.</li>
+    <li><b>Prefer to chat?</b> Message us on <a id="wa" href="https://wa.me/256789675476?text=Hello%20Sonia%2C%20I%20would%20like%20my%20account%20and%20data%20deleted." target="_blank" rel="noopener">WhatsApp (+256 789 675 476)</a> with the same details.</li>
+  </ol>
+
+  <h2>Request form</h2>
+  <form id="f" class="box" novalidate>
+    <label>YOUR NAME<input id="n" autocomplete="name"></label>
+    <label>EMAIL USED IN THE APP<input id="e" type="email" autocomplete="email"></label>
+    <label>PHONE USED FOR BOOKINGS<input id="p" type="tel" autocomplete="tel" placeholder="+256 ..."></label>
+    <label>ANYTHING ELSE (OPTIONAL)<textarea id="o" rows="2"></textarea></label>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg" id="msg" role="alert"></div><button class="btn" id="send" type="submit">Request deletion</button>
+  </form>
+
+  <h2>What is deleted and what is kept</h2>
+  <div class="box"><table>
+    <tr><th>DATA</th><th>WHAT HAPPENS</th></tr>
+    <tr><td>Account login (email, password)</td><td>Deleted</td></tr>
+    <tr><td>Profile: name, phone number, photo</td><td>Deleted</td></tr>
+    <tr><td>Preferences, health notes and allergies, notification settings</td><td>Deleted</td></tr>
+    <tr><td>Upcoming bookings</td><td>Cancelled, so the time is released</td></tr>
+    <tr><td>Past booking records</td><td>Your name, phone number and notes are removed. We keep only the date, treatment and amount paid, with no link to you, for accounting and tax records. These are kept for <b>5 years</b> and then deleted.</td></tr>
+    <tr><td>Your deletion request (name, email or phone)</td><td>Kept for <b>12 months</b> as proof we handled it, then deleted</td></tr>
+    <tr><td>Backups</td><td>Any copy in a backup is overwritten within <b>30 days</b></td></tr>
+  </table></div>
+  <p>Questions? Message us on WhatsApp using the link above. See also our <a href="privacy-policy.html">privacy policy</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/supabase.js"></script>
+<script>
+const $=s=>document.getElementById(s);
+const say=(id,t,ok)=>{const m=$(id);m.textContent=t||'';m.className='msg'+(ok?' ok':'')};
+(async()=>{
+  try{const s=(await sb.auth.getSession()).data.session,u=s&&s.user;if(!u)return;$('now').hidden=false;
+    if(u.is_anonymous)$('nowtxt').textContent='You are using the app as a guest. You can delete your guest data now. This cannot be undone.';
+    else $('nowtxt').textContent='Signed in as '+u.email+'. You can delete your account and data now. This cannot be undone.'}catch(e){}})();
+$('conf').oninput=e=>$('nowbtn').disabled=e.target.value.trim().toUpperCase()!=='DELETE';
+$('nowbtn').onclick=async()=>{$('nowbtn').disabled=true;say('nowmsg','Deleting...',1);
+  const r=await sb.rpc('delete_my_account');
+  if(r.error){$('nowbtn').disabled=false;return say('nowmsg','We could not delete it automatically. Please use the request form below.')}
+  try{await sb.auth.signOut();Object.keys(localStorage).filter(k=>k.startsWith('sam_')).forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch(e){}
+  $('now').innerHTML='<h2 style="margin-top:0">Your account has been deleted</h2><p>Your account and personal data have been removed, and upcoming bookings were cancelled. Thank you for visiting Massage by Sonia Spa.</p>'};
+$('f').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;const n=$('n').value.trim(),em=$('e').value.trim(),p=$('p').value.trim();
+  if(n.length<2)return say('msg','Please enter your name.');if(!em&&p.replace(/\D/g,'').length<7)return say('msg','Please enter the email or phone number you used.');
+  if(em&&!/^\S+@\S+\.\S+$/.test(em))return say('msg','That email does not look right.');
+  $('send').disabled=true;say('msg','Sending...',1);
+  try{const r=await sb.from('deletion_requests').insert({name:n,email:em||null,phone:p||null,note:$('o').value.trim()||null});if(r.error)throw r.error;
+    say('msg','Request received. We will delete your data within 14 days and confirm to you.',1);$('f').reset()}
+  catch(err){$('send').disabled=false;say('msg','We could not send the request. Please message us on WhatsApp using the link above.')}};
+</script></body></html>
