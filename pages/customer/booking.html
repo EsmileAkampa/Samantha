@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Book · Samantha Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
+<title>Book · Massage by Sonia Spa</title><meta name="theme-color" content="#06100F"><link rel="manifest" href="../../manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/shared.css"><link rel="stylesheet" href="../../css/customer.css"><link rel="stylesheet" href="../../css/booking.css">
 </head><body class="app">
@@ -12,5 +12,14 @@
 </main>
 <a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.5 9c.3 2.8 2.7 5.2 6 6l1.3-1.3-2-1-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-1-2z" fill="currentColor" stroke="none"/></svg><span>Chat with us</span></a>
 <div class="bar" id="bar"><div><small id="bs"></small><b id="bt"></b></div><button class="solid" id="go">Continue</button></div>
+<script>
+/* Self-check: if the page has not drawn after 6 seconds, show what went wrong instead of a blank screen. */
+(function(){var E=[];
+addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')E.push('Could not load '+String(e.target.src||'').split('/').slice(-2).join('/'));else E.push((e.message||'error')+' ('+String(e.filename||'').split('/').pop()+' line '+e.lineno+')')},true);
+addEventListener('unhandledrejection',function(e){E.push('Promise error: '+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){var v=document.getElementById('view');if(v&&!v.innerHTML.trim()){var g=[];
+try{g.push('Samantha='+typeof Samantha)}catch(x){g.push('Samantha=missing')}try{g.push('sb='+typeof sb)}catch(x){g.push('sb=broken')}g.push('supabase-lib='+typeof window.supabase);
+v.innerHTML='<div class="none" style="text-align:left;font-size:.8rem;word-break:break-word"><b>This page could not start.</b><br>Please send a screenshot of this to the developer.<br><br>'+(E.join('<br>')||'No error was reported.')+'<br><br>'+g.join(' &middot; ')+'</div>'}},6000)})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../../js/supabase.js"></script><script src="../../js/shared.js"></script><script src="../../js/booking.js"></script>
 </body></html>
