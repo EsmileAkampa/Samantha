@@ -150,7 +150,9 @@ body.lite :is(.opt,.ctrl){backdrop-filter:none}
 
 <script>
 (()=>{
-const LOGIN='pages/customer/login.html?tab=in',HOME='pages/customer/home.html';
+const LOGIN='pages/customer/login.html?tab=in',HOME='pages/customer/home.html',ADMIN='pages/admin/dashboard.html';
+/* staff and admins open the dashboard by default */
+const staff=()=>{try{return ['admin','staff'].includes(JSON.parse(localStorage.getItem('sam_role')))&&Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)&&JSON.parse(localStorage.getItem(k)).user.is_anonymous===false)}catch(e){return false}};
 const q=new URLSearchParams(location.search),$=s=>document.getElementById(s),B=document.body;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -162,7 +164,7 @@ const signedIn=(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-t
 if(ls.get('sam_seen')==='1'&&!q.has('replay')){
   B.classList.add('quick');B.dataset.i='0';
   document.querySelector('.splash').classList.add('on');
-  setTimeout(()=>location.replace(signedIn||ls.get('sam_guest')==='1'?HOME:LOGIN),reduce?600:1700);
+  setTimeout(()=>location.replace(staff()?ADMIN:signedIn||ls.get('sam_guest')==='1'?HOME:LOGIN),reduce?600:1700);
   return;
 }
 
@@ -244,4 +246,4 @@ document.querySelectorAll('.skip,.cta,.links a').forEach(a=>a.addEventListener('
 show(0);
 })();
 </script></body></html>
-                                                         
+  
