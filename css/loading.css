@@ -1,0 +1,15 @@
+/* Hero photo sits under the dark overlay and fades in once it has downloaded; the jade gradient shows meanwhile */
+.hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero-img.in{opacity:1}
+
+/* Skeletons: appear only if loading takes longer than about a quarter of a second, so quick loads never flicker */
+.sk{display:block;border-radius:22px;background:linear-gradient(90deg,rgba(var(--pearl-rgb),.06),rgba(var(--pearl-rgb),.14),rgba(var(--pearl-rgb),.06));background-size:200% 100%;opacity:0;animation:skin .3s .25s forwards,shim 1.6s linear infinite}
+.svc-sk{flex:0 0 clamp(190px,58%,270px);aspect-ratio:4/5}
+.th-sk{flex:0 0 clamp(135px,40%,190px)}
+.th-sk .ph-sk{aspect-ratio:3/4;border-radius:20px;margin-bottom:.7rem}
+.ln-sk{height:.85rem;border-radius:6px;margin:.45rem 0;width:70%}.ln-sk.w40{width:40%}.ln-sk.big{height:1.7rem;width:60%}
+.sk-card{border:1px solid rgba(var(--gold-rgb),.2);border-radius:22px;padding:1.5rem}
+@keyframes skin{to{opacity:1}}
+@keyframes shim{to{background-position:-200% 0}}
+@media(min-width:800px){.svc-sk{flex-basis:260px}.th-sk{flex-basis:200px}}
+@media(prefers-reduced-motion:reduce){.sk{opacity:1}.hero-img{transition:none}}
