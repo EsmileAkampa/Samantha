@@ -5,7 +5,7 @@ const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const fmt=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+' '+(h>=12?'PM':'AM')};
 const money=n=>'UGX '+Math.round(n).toLocaleString('en-US'),pic=(f,a)=>`<img src="${S.img(f)}" alt="${a}" onerror="this.remove()">`;
 const q=new URLSearchParams(location.search),rid=q.get('reschedule')||'';
-const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);
+const sel=S.get('selected',{}),old=S.get('bookings',[]).find(b=>b.id===rid);S.set('selected',{});
 const st={svc:old?old.serviceId:sel.serviceId||0,th:old?old.therapistId:(sel.therapistId??null),day:null,time:null,pr:S.get('prefs',{}).pressure||'Medium',promo:'',name:S.get('name',''),phone:S.get('phone',''),notes:S.get('prefs',{}).notes||'',step:0};
 st.step=old?2:!st.svc?0:st.th===null?1:2;
 const svcO=()=>S.services.find(s=>s.id===st.svc),thO=id=>S.therapists.find(t=>t.id===id);
@@ -73,3 +73,4 @@ const show=()=>{try{render()}catch(e){const v=$('#view');v.innerHTML='<p class="
 show();loadBusy().then(()=>{if(st.step===2)show()});
 });
 // end of booking.js
+                  
