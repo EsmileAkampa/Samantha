@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "esmileakampa.github.io",
+    "sha256_cert_fingerprints": ["9B:21:35:3D:E4:F9:81:93:B2:9D:7C:38:46:CB:44:64:FF:59:6C:1C:33:84:D1:DF:7F:C6:25:E2:AA:6A:CC:7E"]
+  }
+}]
