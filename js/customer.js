@@ -1,13 +1,9 @@
 Samantha.ready.then(()=>{
 const $=s=>document.querySelector(s),svc=id=>Samantha.services.find(s=>s.id==id),th=id=>Samantha.therapists.find(t=>t.id==id);
-const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a',4:'#3b5a6b',5:'#5a4a3a'},OPEN=10,CLOSE=21,IMG='../../assets/images/';
-const img=(f,alt)=>`<img src="${Samantha.img(f)}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
+const TONE={1:'#1c6b5c',2:'#1f4f66',3:'#6b4f2a',4:'#3b5a6b',5:'#5a4a3a'};
+const img=(f,alt)=>`<img src="${Samantha.img(f)}" alt="${alt}" loading="lazy" decoding="async" onerror="this.remove()">`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-// hero photo: tries likely file names for "Samantha spa" (change HERO_FILE once you know the exact name)
-const HERO_FILE=null;
-(function(){const n=['samantha-spa','Samantha-spa','Samantha spa','samantha_spa','Samantha_spa','samantha spa','samanthaspa'],e=['jpg','jpeg','png','webp'],c=[];
- if(HERO_FILE)c.push(IMG+HERO_FILE);n.forEach(a=>e.forEach(b=>c.push(IMG+encodeURI(a)+'.'+b)));
- (function t(i){if(i>=c.length)return;const m=new Image();m.onload=()=>$('.hero').style.setProperty('--hero',`url("${c[i]}")`);m.onerror=()=>t(i+1);m.src=c[i]})(0)})();
+// The hero photo is now loaded by home.html itself, so it no longer waits for the catalogue.
 const h=new Date().getHours(),nm=Samantha.get('name','');
 $('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:'');
 function when(iso){const d=new Date(iso),n=new Date(),days=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
@@ -43,3 +39,4 @@ $('#breatheBtn').onclick=()=>{left=60;$('#btimer').textContent=left;bd.showModal
   tm=setInterval(()=>{left--;$('#btimer').textContent=left;$('#bcue').textContent=Math.floor((60-left)/4)%2?'Breathe out':'Breathe in';if(left<=0){endB();toast('Welcome back')}},1000)};
 $('#bclose').onclick=endB;bd.addEventListener('close',()=>clearInterval(tm));
 });
+                    
