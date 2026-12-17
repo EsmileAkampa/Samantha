@@ -64,3 +64,20 @@ Samantha.ready=(async()=>{
   await Promise.race([sp,new Promise(r=>setTimeout(r,3500))]);
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
+// Bottom tab bar: slides away while scrolling down, returns on scroll up
+(()=>{const run=()=>{const bar=document.querySelector('.tabs');if(!bar)return;
+  const st=document.createElement('style');
+  st.textContent='.tabs{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}.tabs.away{transform:translateX(-50%) translateY(calc(100% + 2rem + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}';
+  document.head.appendChild(st);
+  const last=new WeakMap();let tick=false,tgt=null;
+  const set=h=>bar.classList.toggle('away',h);
+  const update=()=>{tick=false;
+    const el=tgt===document||tgt===document.documentElement||tgt===document.body?document.scrollingElement:tgt;if(!el)return;
+    const y=el.scrollTop,p=last.has(el)?last.get(el):y,d=y-p;
+    if(y<80||el.scrollHeight-y-el.clientHeight<60)set(false);   // top or bottom of the page: always show
+    else if(d>8)set(true);else if(d<-8)set(false);
+    if(Math.abs(d)>8||y<80||!last.has(el))last.set(el,y)};
+  addEventListener('scroll',e=>{tgt=e.target;if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true,capture:true});
+  bar.addEventListener('focusin',()=>set(false));
+};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run()})();
