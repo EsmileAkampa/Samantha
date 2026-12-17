@@ -1,0 +1,7 @@
+.tc .ini2{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:5.5rem;color:rgba(var(--gold-rgb),.45)}
+.bd{position:absolute;z-index:1;top:1rem;left:1rem;padding:.35rem .85rem;border-radius:100px;background:rgba(6,16,15,.62);backdrop-filter:blur(8px);font-size:.75rem;color:var(--pearl)}.bd.on{color:var(--jade)}
+.trow{display:flex;align-items:center;gap:.8rem;padding:.75rem 0;border-top:1px solid rgba(var(--pearl-rgb),.1)}.trow img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
+.trow div{flex:1}.trow b{font-family:var(--serif);font-weight:400;font-size:1.12rem;line-height:1.15;display:block}.trow small{display:block;color:rgba(var(--pearl-rgb),.58);font-size:.78rem}
+.trow button{flex:none;padding:.55rem 1rem;border-radius:100px;border:1px solid var(--gold);color:var(--gold);font-size:.8rem}
+.avl{margin:.9rem 0;padding:.8rem 1rem;border-radius:14px;border:1px solid rgba(var(--jade-rgb),.35);background:rgba(var(--jade-rgb),.08);font-size:.92rem}.avl b{font-weight:500;color:var(--jade)}
+.sbar .nx{flex:1}
